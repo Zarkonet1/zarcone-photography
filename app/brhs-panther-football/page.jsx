@@ -240,7 +240,8 @@ const OTHER_STANDINGS_2026 = [
   // Updated 2026-10-03 sweep: Hillsborough lost 13-31 at home to Colonia (non-league) on 10/2 — 1-5 overall, league unchanged 0-2. MaxPreps recap ("Colonia Pulls Away from Hillsborough") + CJSR's Friday roundup ("Colonia 31, Hillsborough 13").
     // Updated 2026-10-17 sweep: Hillsborough 1-7 / 0-3 per its own MaxPreps page (stamp Oct 16 11:24pm GMT) — L 0-44 at Elizabeth Oct 9 (non-league), L 19-42 vs Ridge Oct 16 (league); CJSR Oct 17 roundup independently confirms Ridge 42-19.
   // Updated 2026-10-26 sweep: Hillsborough 1-8 / 0-3, Ridge 5-3 / 2-1 per MaxPreps Big Central - American Silver standings (stamp Oct 26 9:28am GMT). Phillipsburg not on that page; left unchanged (6-2 / 2-1).
-  { team: 'Hillsborough', wins: 1, losses: 8, confWins: 0, confLosses: 3 },
+  // Updated 2026-11-24 sweep (final): Hillsborough 2-8 / 0-3 — W 40-7 at Allentown Oct 29 (non-league); MaxPreps schedule (stamp Oct 30) + NJRB team page agree.
+  { team: 'Hillsborough', wins: 2, losses: 8, confWins: 0, confLosses: 3 },
   // Updated 2026-09-18 sweep (2nd run): Phillipsburg beat Hillsborough 35-7
   // on the road on 9/18 — their 1st Big Central - American Silver league
   // game of the season. Same sourcing as Hillsborough above (Ridge's
@@ -250,7 +251,8 @@ const OTHER_STANDINGS_2026 = [
   // Nor'easter (per CJSR's 9/26 Friday-night roundup) — recheck next sweep.
   // Updated 2026-10-03 sweep: Phillipsburg lost 13-14 at Ridge on 10/2 (TD as time expired) — now 4-2 overall, 1-1 league. Resolves the Sep 27-Oct 2 conflict (official site 3-1 vs MaxPreps 4-1): MaxPreps' 4-1 was right; the postponed St. Joseph game was played and won. Source: MaxPreps recaps (Ridge/Phillipsburg: both list 4-2) + CJSR game article ("Frank-Pickell connection").
     // Updated 2026-10-17 sweep: Phillipsburg beat BR 35-14 at home Oct 16 (league) — 6-2 overall, 2-1 league. MaxPreps BR-vs-Phillipsburg game page showed Phillipsburg at 5-2 going in (so one non-league win Oct 9 not itemized here), CJSR confirms the 35-14 final. Phillipsburg's own team page still stale (Sep 3 stamp).
-  { team: 'Phillipsburg', wins: 6, losses: 2, confWins: 2, confLosses: 1 },
+  // Updated 2026-11-24 sweep: Phillipsburg 8-3 / 2-1 — W 41-13 Hunterdon Central Oct 23, then N2G5 playoffs W 38-27 Ridgewood, W 31-13 at East Orange, L 10-21 vs Passaic Tech in the Nov 13 sectional final. MaxPreps schedule (stamp Nov 15) + NJRB team page agree. Thanksgiving game vs Easton Area (PA) Thu Nov 26 still to play — re-check next sweep.
+  { team: 'Phillipsburg', wins: 8, losses: 3, confWins: 2, confLosses: 1 },
   // Updated 2026-09-26 sweep (2nd run): Ridge lost 23-28 at home to
   // Elizabeth (non-league) on 9/25, dropping to 2-2 overall (league record
   // unchanged at 0-1, since Elizabeth isn't a Big Central - American Silver
@@ -260,7 +262,8 @@ const OTHER_STANDINGS_2026 = [
   // Updated 2026-10-03 sweep: Ridge beat No. 1 Phillipsburg 14-13 at home on 10/2 (Frank-to-Pickell 4-yd TD as time expired) — 3-2 overall, 1-1 league. MaxPreps recap + CJSR game article agree.
   // Updated 2026-10-10 sweep: MaxPreps Big Central - American Silver standings (updated Oct 10 2:48am GMT) show Ridge 4-2 overall / 1-1 league (league unchanged -> non-league win Oct 9, presumably vs Westfield; opponent/score not independently confirmed — single source).
     // Updated 2026-10-17 sweep: Ridge beat Hillsborough 42-19 on the road Oct 16 (league) — 5-2 overall, 2-1 league (derived: prior 4-2/1-1 + this win; Ridge's own MaxPreps page failed to fetch). Winner confirmed by CJSR Oct 17 roundup + Hillsborough's MaxPreps page; CJSR also reports a three-way American Silver title split (Ridge, BR, Phillipsburg), consistent with 2-1 for all three.
-  { team: 'Ridge', wins: 5, losses: 3, confWins: 2, confLosses: 1 },
+  // Updated 2026-11-24 sweep (final): Ridge 5-4 / 2-1 — L 14-21 at Middletown South in the Oct 30 playoffs. MaxPreps schedule (stamp Nov 17) + NJRB team page agree.
+  { team: 'Ridge', wins: 5, losses: 4, confWins: 2, confLosses: 1 },
 ];
 
 // BRHS's own standings row derives from SCHEDULE_2026 — see the comment on
