@@ -182,8 +182,8 @@ export default function PortraitsPage() {
       {/* Testimonials */}
       <div className={styles.testimonials}>
         <div className={styles.testimonialCard}>
-          <blockquote className={styles.testimonialText}>"Photo shoot was great and the pictures came out amazing!! Will definitely be using Zarcone Photography again. Tom was super helpful with everything from start to finish including some special editing I wanted done."</blockquote>
-          <cite className={styles.testimonialCite}>— Joseph</cite>
+          <blockquote className={styles.testimonialText}>"He was really helpful in selecting a good location for us that would also work well for our toddler and dog, and would capture the fall foliage in its prime. He knew the park that he chose very well too, which made it so much easier given that we were dealing with a short attention span with our toddler. … He captured some really adorable and special moments of my son, and overall just great photos of my family."</blockquote>
+          <cite className={styles.testimonialCite}>— Alyssa T., Family Portrait Client</cite>
         </div>
         <div className={styles.testimonialCard}>
           <blockquote className={styles.testimonialText}>"I had a session booked for holiday photos and we had our baby with us. Super professional and the photos were phenomenal even though the baby wasn't quite in the mood. They followed up to make sure everything went ok — I can't wait to do more with them!"</blockquote>
