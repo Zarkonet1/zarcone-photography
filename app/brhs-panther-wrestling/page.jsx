@@ -176,7 +176,7 @@ const COACHES = [
 const FEATURED_WRESTLER = {
   name: 'Trent Levash',
   detail: 'Senior · Heavyweight',
-  bio: 'A two-time District 14 champion (215 lbs in 2025, heavyweight in 2026) who won the Region 4 title at heavyweight to improve to 29-1 this season, then placed 6th at the 2026 NJSIAA Individual Tournament at Boardwalk Hall. "We get Trent back for two more years," Coach Murphy said in March 2025, after Levash\'s sophomore season — those two seasons were 2025-26 and the upcoming 2026-27 campaign, which will be his senior year and last shot at a state title.',
+  bio: 'A two-time District 14 champion (215 lbs in 2025, heavyweight in 2026) who won the Region 4 title at heavyweight to improve to 29-1 this season, then placed 6th at the 2026 NJSIAA Individual Tournament at Boardwalk Hall. "We get Trent back for two more years," Coach Murphy said in March 2025, after Levash\'s sophomore season — those two seasons were 2025-26 and the 2026-27 campaign, his senior year and last shot at a state title.',
 };
 
 // Mirrors football's gallery pills (2026-11-12): last season's SmugMug archive
@@ -471,7 +471,7 @@ export default function BRHSPantherWrestlingPage() {
           </tbody>
         </table>
         <p className={styles.sampleCaption}>
-          Juniors Trent Levash (6th, heavyweight) and Matt McCann (8th, 165 lbs) both medaled at the 2026 NJSIAA Individual State Tournament and are confirmed to return for 2026-27, aiming for a third straight sectional title.
+          Seniors Trent Levash (6th, heavyweight) and Matt McCann (8th, 165 lbs) both medaled as juniors at the 2026 NJSIAA Individual State Tournament and lead the Panthers in 2026-27, aiming for a third straight sectional title.
           The tentative 2026-27 schedule is posted above; it will be confirmed against <a href="https://www.maxpreps.com/nj/bridgewater/bridgewater-raritan-panthers/wrestling/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--bp-navy)' }}>MaxPreps</a> and the school as official dates are published.
         </p>
       </section>
