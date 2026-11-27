@@ -252,7 +252,8 @@ const OTHER_STANDINGS_2026 = [
   // Updated 2026-10-03 sweep: Phillipsburg lost 13-14 at Ridge on 10/2 (TD as time expired) — now 4-2 overall, 1-1 league. Resolves the Sep 27-Oct 2 conflict (official site 3-1 vs MaxPreps 4-1): MaxPreps' 4-1 was right; the postponed St. Joseph game was played and won. Source: MaxPreps recaps (Ridge/Phillipsburg: both list 4-2) + CJSR game article ("Frank-Pickell connection").
     // Updated 2026-10-17 sweep: Phillipsburg beat BR 35-14 at home Oct 16 (league) — 6-2 overall, 2-1 league. MaxPreps BR-vs-Phillipsburg game page showed Phillipsburg at 5-2 going in (so one non-league win Oct 9 not itemized here), CJSR confirms the 35-14 final. Phillipsburg's own team page still stale (Sep 3 stamp).
   // Updated 2026-11-24 sweep: Phillipsburg 8-3 / 2-1 — W 41-13 Hunterdon Central Oct 23, then N2G5 playoffs W 38-27 Ridgewood, W 31-13 at East Orange, L 10-21 vs Passaic Tech in the Nov 13 sectional final. MaxPreps schedule (stamp Nov 15) + NJRB team page agree. Thanksgiving game vs Easton Area (PA) Thu Nov 26 still to play — re-check next sweep.
-  { team: 'Phillipsburg', wins: 8, losses: 3, confWins: 2, confLosses: 1 },
+  // Updated 2026-11-27 sweep (final): Phillipsburg 9-3 / 2-1 — W 21-13 vs Easton Area (PA) in the Nov 26 Thanksgiving game (non-league, 119th meeting). MaxPreps Phillipsburg schedule (stamp Nov 26 5:50pm GMT, 9-3 / 2-1, 1st in league) + EasternPAFootball.com recap (Nov 26, 'finishing their season with a 9-3 record') agree.
+  { team: 'Phillipsburg', wins: 9, losses: 3, confWins: 2, confLosses: 1 },
   // Updated 2026-09-26 sweep (2nd run): Ridge lost 23-28 at home to
   // Elizabeth (non-league) on 9/25, dropping to 2-2 overall (league record
   // unchanged at 0-1, since Elizabeth isn't a Big Central - American Silver
