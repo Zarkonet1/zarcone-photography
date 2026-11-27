@@ -297,7 +297,7 @@ test('Reply-To is the visitor, while routing (to/from) is unchanged', async () =
   net = stubFetch(RESEND_OK);
   await contact(jsonRequest('/api/contact', { ...CONTACT, email: 'visitor@example.com' }));
   const sent = net.calls[0].body;
-  assert.equal(sent.to, 'tom.zarcone@mac.com');
+  assert.deepEqual(sent.to, ['tom@zarconephotography.com', 'tom.zarcone@mac.com']);
   assert.equal(sent.from, 'Zarcone Photography <noreply@zarconephotography.com>');
   assert.equal(sent.reply_to, 'visitor@example.com');
 });

@@ -37,7 +37,7 @@ export async function POST(request) {
   const result = await sendEmail(
     {
       from: 'Zarcone Photography <noreply@zarconephotography.com>',
-      to: 'tom.zarcone@mac.com',
+      to: ['tom@zarconephotography.com', 'tom.zarcone@mac.com'],
       reply_to: email,
       subject: cleanLine(`${looksLikeSpam(message) ? '[Possible spam] ' : ''}Contact Form — ${fname} ${lname}`),
       html: `
