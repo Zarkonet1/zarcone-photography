@@ -85,6 +85,12 @@ const CAROUSEL = [
 // football and wrestling.
 const ARTICLES = [
   {
+    title: "Three Bridgewater-Raritan High School Girls' Volleyball Players Received Skyland Conference All-Delaware Division Honors",
+    source: 'BRRSD Athletics',
+    url: 'https://www.brrsd.org/o/brrhs/article/3627921',
+    date: '2026-11-25' /* added 2026-11-28 sweep. BRRSD Athletics (published Nov 25): Camille Hilton First Team All-Delaware Division, Viktoria Borodkin Second Team, Margarita Silvar Honorable Mention. Confirms the 'Silvar' spelling Tom approved 2026-11-27. Title from the BRRSD article headline. */,
+  },
+  {
     title: 'Volleyball Recap: Bridgewater-Raritan Rolls Past Voorhees',
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/P1YDVlCqqUi3IJ-ScrklJQ/volleyball-recap-bridgewater-raritan-rolls-past-voorhees.htm',
