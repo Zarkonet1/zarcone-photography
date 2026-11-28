@@ -398,7 +398,7 @@ const PLAYMAKERS_2026 = [
   {
     name: 'Camille Hilton',
     detail: 'Jr. · Libero/DS',
-    bio: 'The most proven returning player on the roster. As a sophomore, Hilton was First Team All-Skyland Delaware — 490 digs, 58 aces, 63 assists, and a 5.83 digs/set average. She’s been exactly that anchor in 2026: a team-high 272 digs through 17 matches, plus 47 assists and 22 aces.',
+    bio: 'The most proven returning player on the roster. As a sophomore, Hilton was First Team All-Skyland Delaware — 490 digs, 58 aces, 63 assists, and a 5.83 digs/set average. She’s been exactly that anchor in 2026: a team-high 272 digs through 17 matches, plus 47 assists and 22 aces. She closed her junior season the same way, named First Team All-Delaware Division by the Skyland Conference in 2026 (BRRSD, Nov 25).',
   },
   {
     name: 'Margarita Silvar',
@@ -428,7 +428,7 @@ const FEATURED_PLAYER = {
   number: 5,
   name: 'Camille Hilton',
   detail: 'Junior · Libero',
-  bio: 'The most proven returning player on the roster. As a sophomore, Hilton was First Team All-Skyland Delaware — 490 digs, 58 aces, 63 assists, and a 5.83 digs/set average. In 2026 she’s anchored BR’s serve-receive again: a team-high 272 digs through 17 matches (37 in the Sep 30 win over Governor Livingston), plus 47 assists and 22 aces.',
+  bio: 'The most proven returning player on the roster. As a sophomore, Hilton was First Team All-Skyland Delaware — 490 digs, 58 aces, 63 assists, and a 5.83 digs/set average. In 2026 she’s anchored BR’s serve-receive again: a team-high 272 digs through 17 matches (37 in the Sep 30 win over Governor Livingston), plus 47 assists and 22 aces. She closed her junior season the same way, named First Team All-Delaware Division by the Skyland Conference in 2026 (BRRSD, Nov 25).',
 };
 
 // Coaching staff — per Bridgewater-Raritan Athletics' own staff contact
