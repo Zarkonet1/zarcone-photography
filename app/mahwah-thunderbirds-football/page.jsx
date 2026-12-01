@@ -73,7 +73,8 @@ const OTHER_DIVISION_TEAMS_2026 = [
   // Updated 2026-10-21 sweep: all four rows per MaxPreps' Super - American Red standings page (stamp Oct 20 2:20pm GMT): Dumont 3-4 / 1-2, Lakeland 6-2 / 2-1, Ramsey 4-3 / 1-3, Westwood 5-2 / 3-0 (league W-L totals across all 5 teams balance 8-8). Oct 16 games not itemized.
   // Updated 2026-10-24 sweep: MaxPreps Super-American Red standings (stamp Oct 24 1:33am GMT) after Oct 23 games.
   // Updated 2026-11-24 sweep (MaxPreps Super - American Red standings, stamp Nov 23 10:59pm GMT; seasons final).
-  { team: 'Dumont', wins: 5, losses: 5, confWins: 1, confLosses: 3 },
+  // Updated 2026-12-01 sweep: Dumont won 48-8 at Tenafly (non-league) on 11/25 - now 6-5 / 1-3 per MaxPreps Super - American Red standings (stamp Nov 26 4:35am GMT) and Dumont's own MaxPreps schedule (same stamp). Game not itemized.
+  { team: 'Dumont', wins: 6, losses: 5, confWins: 1, confLosses: 3 },
   // Updated 2026-09-26 sweep (2nd run): Lakeland Regional won again on
   // 9/25, improving to 5-0 overall / 1-0 league — still unbeaten. Per the
   // fresh Super - American Red league standings page (Sep 26 2:42am GMT).
