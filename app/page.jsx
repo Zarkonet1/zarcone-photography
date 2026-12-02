@@ -202,7 +202,7 @@ export default function Home() {
         <div className={`${styles.aboutImgWrap} reveal`}>
           <div
             className={styles.aboutImg}
-            style={{ backgroundImage: `url('/photos/tz-headshot-studio.jpg')` }}
+            style={{ backgroundImage: `url('/photos/tom-portrait.jpg')` }}
           />
           <span className={styles.aboutImgLabel}>Tom Zarcone</span>
         </div>
