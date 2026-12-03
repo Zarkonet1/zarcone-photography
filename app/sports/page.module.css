@@ -20,6 +20,13 @@
 }
 .filterBtn:hover { color: var(--text); }
 .filterActive { color: var(--accent) !important; border-bottom-color: var(--accent) !important; }
+/* Desktop: wrap and center so every filter (incl. More Sports) is visible
+   without a hidden horizontal scroll. Phones keep the swipeable single row. */
+@media (min-width: 769px) {
+  .filterBar { flex-wrap: wrap; justify-content: center; overflow-x: visible; }
+  .filterBar { padding: 0 40px; }
+  .filterBtn { padding: 18px 13px; letter-spacing: 0.2em; }
+}
 
 /* Masonry */
 .grid {

@@ -7,9 +7,9 @@ import Lightbox from '@/components/Lightbox';
 import Link from 'next/link';
 import styles from './page.module.css';
 
-const CATEGORIES = ['All', 'Football', 'Wrestling', 'Volleyball', 'Softball', 'Lacrosse', 'Basketball', 'Gymnastics', 'Baseball', 'Track', 'More Sports'];
+const CATEGORIES = ['All', 'Football', 'Wrestling', 'Volleyball', 'Softball', 'Lacrosse', 'Basketball', 'Gymnastics', 'Baseball', 'Track', 'Swimming', 'More Sports'];
 
-// Curated sports portfolio (2026-10-27): 36 picks in a fixed order, best first.
+// Curated sports portfolio (2026-10-27; +4 BRHS swimming 2026-12-03): 40 picks in a fixed order, best first.
 // PHOTOS is in reading order; toColumns() deals it into 3 height-balanced
 // columns so the grid reads left-to-right, best first (phones stack the
 // columns). The lightbox keeps reading order. To add or swap
@@ -21,6 +21,7 @@ const PHOTOS = [
   { src: '/photos/SPORTS-Zarcone-Photography-0073-2.jpg', width: 1066, height: 1600, sport: 'Football', category: 'Football' },
   { src: '/photos/SPORTS-Zarcone-Photography-0125.jpg', width: 1066, height: 1600, sport: 'Volleyball', category: 'Volleyball' },
   { src: '/photos/ZP Web - 102.jpg', width: 3140, height: 2512, sport: 'Wrestling', category: 'Wrestling' },
+  { src: '/photos/BRHS-boys-swimming-butterfly.jpg', width: 1402, height: 1122, sport: 'BRHS Boys Swimming', category: 'Swimming' },
   { src: '/photos/SPORTS-Zarcone-Photography-123.jpg', width: 1600, height: 1279, sport: 'Gymnastics', category: 'Gymnastics' },
   { src: '/photos/i-HkmJPk8.jpg', width: 1600, height: 2400, sport: 'Football', category: 'Football' },
   { src: '/photos/ZP Web - 39.jpg', width: 5126, height: 4101, sport: 'Wrestling', category: 'Wrestling' },
@@ -31,9 +32,11 @@ const PHOTOS = [
   { src: '/photos/SPORTS-Zarcone-Photography-0007.jpg', width: 1599, height: 1280, sport: 'Wrestling', category: 'Wrestling' },
   { src: '/photos/SPORTS-Zarcone-Photography-0055.jpg', width: 1279, height: 1600, sport: 'Volleyball', category: 'Volleyball' },
   { src: '/photos/ZP Web - 123.jpg', width: 2742, height: 2194, sport: 'Baseball', category: 'Baseball' },
+  { src: '/photos/BRHS-boys-swimming-portrait.jpg', width: 1122, height: 1402, sport: 'BRHS Boys Swimming', category: 'Swimming' },
   { src: '/photos/SPORTS-Zarcone-Photography-0133.jpg', width: 1066, height: 1600, sport: 'Football', category: 'Football' },
   { src: '/photos/ZP Web - 90.jpg', width: 3706, height: 2471, sport: 'Gymnastics', category: 'Gymnastics' },
   { src: '/photos/ZP Web - 2.jpg', width: 3087, height: 3859, sport: 'Track', category: 'Track' },
+  { src: '/photos/BRHS-boys-swimming-goggles.jpg', width: 1121, height: 1403, sport: 'BRHS Boys Swimming', category: 'Swimming' },
   { src: '/photos/ZP Web - 104.jpg', width: 3237, height: 2590, sport: 'Wrestling', category: 'Wrestling' },
   { src: '/photos/SPORTS-Zarcone-Photography-45.jpg', width: 1600, height: 1066, sport: 'Football', category: 'Football' },
   { src: '/photos/SPORTS-Zarcone-Photography-0024.jpg', width: 1279, height: 1600, sport: 'Lacrosse', category: 'Lacrosse' },
@@ -45,6 +48,7 @@ const PHOTOS = [
   { src: '/photos/SPORTS-softball-slide-second.jpg', width: 2576, height: 2061, sport: 'Softball', category: 'Softball' },
   { src: '/photos/SPORTS-Zarcone-Photography-093.jpg', width: 1600, height: 1280, sport: 'Baseball', category: 'Baseball' },
   { src: '/photos/ZP Web - 4.jpg', width: 2305, height: 2881, sport: 'Track', category: 'Track' },
+  { src: '/photos/BRHS-boys-swimming-breaststroke.jpg', width: 1402, height: 1122, sport: 'BRHS Boys Swimming', category: 'Swimming' },
   { src: '/photos/SPORTS-Zarcone-Photography-0018.jpg', width: 1600, height: 1280, sport: 'Ice Hockey', category: 'More Sports' },
   { src: '/photos/i-Lv2PXKm.jpg', width: 2400, height: 1600, sport: 'Wrestling', category: 'Wrestling' },
   { src: '/photos/SPORTS-Zarcone-Photography-0029.jpg', width: 1600, height: 1279, sport: 'Lacrosse', category: 'Lacrosse' },

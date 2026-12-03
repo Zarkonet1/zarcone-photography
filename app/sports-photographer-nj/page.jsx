@@ -136,7 +136,7 @@ const PREVIEWS = [
   '/photos/i-s7zBdzk.jpg',
   '/photos/i-Lv2PXKm.jpg',
   '/photos/SPORTS-Zarcone-Photography-0085.jpg',
-  '/photos/SPORTS-Zarcone-Photography-0136-2.jpg',
+  '/photos/BRHS-boys-swimming-goggles.jpg',
 ];
 
 export default function SportsPhotographerNJ() {
