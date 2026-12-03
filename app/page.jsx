@@ -20,7 +20,7 @@ const HERO_PHOTOS = [
   '/photos/wrestling-reaction-hero.jpg', // wrestling — post-pin reaction, swapped in 2026-08-04 (stronger than prior throw shot)
   '/photos/i-hdjLNfF-hero.jpg',        // design — senior track graphic, first design rep in hero
   '/photos/grad-carry-hero.jpg',        // graduation celebration — Union Catholic, added 2026-08-04
-  '/photos/Ironman_Bike_Dylan.jpg',     // triathlon
+  '/photos/swimming-butterfly-hero.jpg', // BRHS boys swimming — butterfly, added 2026-12-03 (replaced Ironman bike)
 ];
 
 // Local photos
