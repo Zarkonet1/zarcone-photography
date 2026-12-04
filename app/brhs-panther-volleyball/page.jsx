@@ -202,7 +202,7 @@ const ARTICLES = [
     title: 'Girls Volleyball: Bridgewater-Raritan Beats Watchung Hills, 2-0 (25-19, 25-14)',
     source: 'TAPinto',
     url: 'https://www.tapinto.net/towns/bridgewater-slash-raritan/sections/sports/articles/girls-volleyball-bridgewater-raritan-beats-watchung-hills-2-0',
-    date: '2025-09-24' /* ESTIMATE — added 2026-08-22. Article states BR's record was 6-3 at the time (Ava Marvuglio: 8 kills, 11 digs); placed roughly two weeks after the confirmed Sept 10 Hillsborough date, consistent with 9 matches played by that point. */
+    date: '2025-09-19' /* CONFIRMED 2026-12-04 sweep (was ESTIMATE 2025-09-24, added 2026-08-22). TAPinto's own JSON-LD datePublished = 2025-09-19T07:00-04:00 (byline 'September 19, 2025 at 7:00 AM'). Match itself was Thu Sep 18, 2025, home vs Watchung Hills, W 2-0, per MaxPreps 25-26 schedule; BR was 6-3 after it, matching the article's stated record. */
   },
 ];
 
