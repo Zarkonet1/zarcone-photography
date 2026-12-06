@@ -467,7 +467,9 @@ const STAFF = [
 // than guessed, same convention as football's RESULTS_2025.
 const RESULTS_2025 = [
   { date: 'Sep 9, 2025', opponent: 'vs Hillsborough', round: 'Regular Season — Home Opener', result: 'W 2-0 (25-23, 25-18)', win: true },
-  { date: 'Sep ~24, 2025', opponent: 'vs Watchung Hills', round: 'Regular Season', result: 'W 2-0 (25-19, 25-14)', win: true },
+  // 2026-12-06 sweep: date was 'Sep ~24, 2025' (estimate left behind when the matching ARTICLES date was
+  // confirmed 2026-12-04). MaxPreps 25-26 schedule: Thu Sep 18, 2025, home, W 2-0; TAPinto recap published Sep 19.
+  { date: 'Sep 18, 2025', opponent: 'vs Watchung Hills', round: 'Regular Season', result: 'W 2-0 (25-19, 25-14)', win: true },
   { date: 'Oct 23, 2025', opponent: 'vs Mount St. Mary Academy', round: 'Somerset County Tournament — Final', result: 'W 3-0', win: true },
   { date: 'Nov 3, 2025', opponent: 'vs Montgomery', round: 'NJSIAA Central Jersey, Group 4 — First Round', result: 'W 3-0 (25-17, 25-17, 25-18)', win: true },
   { date: 'Nov 5, 2025', opponent: 'vs Hillsborough', round: 'NJSIAA Central Jersey, Group 4 — Second Round', result: 'L 2-3', win: false },
