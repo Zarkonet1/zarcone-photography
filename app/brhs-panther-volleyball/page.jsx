@@ -278,7 +278,13 @@ const STAT_BAR = [
   // in the sub-copy is still accurate (2-1 second-round win, per the same
   // match log) and is unchanged.
   { num: '11-12', label: '2024 Season Record', sub: 'Included a state sectional playoff win over Hillsborough' },
-  { num: 'Rd. 2', label: '2025 NJSIAA States', sub: 'Won Round 1 at Montgomery, fell in Round 2 at Hillsborough — Central Jersey, Group 4' },
+  // Corrected 2026-12-07 sweep (verification spot-check): sub previously said
+  // 'at Montgomery' / 'at Hillsborough', but both 2025 playoff matches were BR
+  // HOME matches — MaxPreps 25-26 schedule lists '11/3 vs Montgomery**' and
+  // '11/5 vs Hillsborough**', and NJRB 2025-26 lists both as 'Home' (Central,
+  // Group IV First Round / Quarterfinal Round). Also matches RESULTS_2025 below
+  // ('vs Montgomery', 'vs Hillsborough'). Venue wording only; result unchanged.
+  { num: 'Rd. 2', label: '2025 NJSIAA States', sub: 'Won Round 1 vs Montgomery, fell in Round 2 vs Hillsborough — Central Jersey, Group 4' },
   { num: 'Skyland', label: 'Conference', sub: 'Big Central for football, Skyland for every other BRHS program' },
 ];
 
