@@ -17,6 +17,10 @@ import LatestFromPanthers from '@/components/team-dashboard/LatestFromPanthers';
 import CompactSchedule from '@/components/team-dashboard/CompactSchedule';
 import { sortArticlesByDate, isRecentArticle } from '@/lib/articles';
 import { DUAL_SCHEDULE_2026_27, FULL_SCHEDULE_2026_27 } from '@/lib/wrestlingSchedule';
+import { slugifyPlayerName } from '@/lib/players';
+import {
+  WRESTLERS_2026_27, STATISTICIANS_2026_27, PORTRAIT_SLUGS, LEVELS, TEAMS, GRADE_ORDER, ROSTER_SOURCE,
+} from '@/lib/wrestlingRoster';
 
 const GALLERY_URL = 'https://galleries.zarconephotography.com';
 const SEASON_GALLERY_URL = 'https://zarconephotography.smugmug.com/2025-2026-BRHS-Wrestling';
@@ -133,7 +137,7 @@ const DASHBOARD_NEWS_HAS_NEW = DASHBOARD_EDITORIAL_ITEMS.length > 0 && isRecentA
 
 const MEDIA_CENTER_TILES = [
   { label: 'Season Gallery', sub: 'View Photos', href: '#gallery', img: '/photos/i-dkcFTnj.jpg' },
-  { label: 'Meet the Team', sub: 'Coaches & Wrestlers', href: '#coaches', img: '/photos/i-wBrCNrq.jpg' },
+  { label: 'Meet the Team', sub: 'Roster & Coaches', href: '#roster', img: '/photos/i-wBrCNrq.jpg' },
   // Season Kickoff / Senior Night marketing panels removed 2026-11-12 (Tom); Media Day
   // tile points at the gallery section, where the Dec 8-9 Media Day gallery will land.
   { label: 'Media Day', sub: 'Dec 8–9', href: '#gallery', img: '/photos/i-Lv2PXKm.jpg' },
@@ -171,6 +175,25 @@ const COACHES = [
     bio: 'The newest addition to the Panthers’ coaching staff, Shane Raymond spent several seasons as the lead varsity assistant for South Plainfield’s boys’ and girls’ wrestling programs. He comes to Bridgewater-Raritan after earning District 14 Assistant Coach of the Year honors in 2026.',
   },
 ];
+
+// ── 2026-27 roster (data in lib/wrestlingRoster.js, per Coach Murphy) ──
+const GRADE_RANK = Object.fromEntries(GRADE_ORDER.map((g, i) => [g, i]));
+const LEVEL_RANK = Object.fromEntries(LEVELS.map((l, i) => [l, i]));
+const withSlug = (p) => ({ ...p, slug: slugifyPlayerName(`${p.first} ${p.last}`) });
+const ROSTER = WRESTLERS_2026_27.map(withSlug);
+const STATISTICIANS = STATISTICIANS_2026_27.map(withSlug);
+const ROSTER_PREVIEW_COUNT = 15;
+
+function compareWrestlers(a, b, key, dir) {
+  const mul = dir === 'desc' ? -1 : 1;
+  const name = (x) => `${x.last} ${x.first}`.toLowerCase();
+  let d = 0;
+  if (key === 'grade') d = (GRADE_RANK[a.grade] ?? 9) - (GRADE_RANK[b.grade] ?? 9);
+  else if (key === 'level') d = (LEVEL_RANK[a.level] ?? 9) - (LEVEL_RANK[b.level] ?? 9);
+  else if (key === 'team') d = a.team.localeCompare(b.team);
+  if (d === 0) d = name(a) < name(b) ? -1 : name(a) > name(b) ? 1 : 0;
+  return d * mul;
+}
 
 // Real, sourced returning wrestler — rotates weekly once dual meets begin.
 const FEATURED_WRESTLER = {
@@ -265,6 +288,18 @@ export default function BRHSPantherWrestlingPage() {
   const [lbIndex, setLbIndex] = useState(null);
   const [form, setForm] = useState({ name: '', email: '', phone: '', athleteName: '', sport: 'Wrestling', interestedIn: 'Prints', message: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [rosterTeam, setRosterTeam] = useState('All');
+  const [rosterLevel, setRosterLevel] = useState('All');
+  const [rosterGrade, setRosterGrade] = useState('All');
+  const [rosterExpanded, setRosterExpanded] = useState(false);
+  const [rosterSortKey, setRosterSortKey] = useState('level');
+  const [rosterSortDir, setRosterSortDir] = useState('asc');
+  const [portraitLightbox, setPortraitLightbox] = useState(null);
+  const handleRosterSort = (key) => {
+    if (rosterSortKey === key) setRosterSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    else { setRosterSortKey(key); setRosterSortDir('asc'); }
+  };
+  const rosterSortArrow = (key) => (rosterSortKey === key ? (rosterSortDir === 'asc' ? ' ▲' : ' ▼') : '');
 
 
   async function handleSubmit(e) {
@@ -340,7 +375,7 @@ export default function BRHSPantherWrestlingPage() {
           season="2026–27 Season"
           links={[
             { href: '#gallery', label: 'Galleries' },
-            { href: '#coaches', label: 'Team' },
+            { href: '#roster', label: 'Team' },
             { href: '#schedule', label: 'Schedule' },
           ]}
           creditSuffix="Official Photography & Social Media Partner"
@@ -497,6 +532,116 @@ export default function BRHSPantherWrestlingPage() {
             </a>
           ))}
         </div>
+      </section>
+
+      {/* ── Roster ───────────────────────────────────────────────── */}
+      <section id="roster" style={{ scrollMarginTop: 120 }}>
+        <div className={styles.sectionHead}>
+          <div>
+            <span className={styles.eyebrowRed}>2026–27 Season</span>
+            <h2 className={styles.sectionH2} style={{ marginTop: 12 }}>Panther <em>Roster</em></h2>
+          </div>
+          <p className={styles.sectionSub}>
+            {ROSTER.length} wrestlers — {ROSTER.filter((p) => p.team === 'Boys').length} boys and {ROSTER.filter((p) => p.team === 'Girls').length} girls — plus {STATISTICIANS.length} team statisticians, per {ROSTER_SOURCE}.{' '}
+            {PORTRAIT_SLUGS.size > 0
+              ? 'Underlined names have a Media Day portrait — tap to view. More are added as they’re edited.'
+              : 'Media Day portraits (Dec 8–9) are linked here as they’re edited.'}
+          </p>
+        </div>
+        <div className={styles.rosterFilterRow}>
+          <select className={styles.rosterFilterSelect} value={rosterTeam} onChange={(e) => setRosterTeam(e.target.value)} aria-label="Filter roster by team">
+            <option value="All">Boys &amp; Girls</option>
+            {TEAMS.map((t) => <option key={t} value={t}>{t}</option>)}
+            <option value="Statisticians">Statisticians</option>
+          </select>
+          {rosterTeam !== 'Statisticians' && (
+            <select className={styles.rosterFilterSelect} value={rosterLevel} onChange={(e) => setRosterLevel(e.target.value)} aria-label="Filter roster by level">
+              <option value="All">All Levels</option>
+              {LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}
+            </select>
+          )}
+          <select className={styles.rosterFilterSelect} value={rosterGrade} onChange={(e) => setRosterGrade(e.target.value)} aria-label="Filter roster by grade">
+            <option value="All">All Grades</option>
+            {GRADE_ORDER.map((g) => <option key={g} value={g}>{g}</option>)}
+          </select>
+        </div>
+        {/* Mobile fallback — table headers (sort buttons) are hidden below 640px. */}
+        <select
+          className={styles.rosterMobileSort}
+          value={`${rosterSortKey}:${rosterSortDir}`}
+          onChange={(e) => { const [k, d] = e.target.value.split(':'); setRosterSortKey(k); setRosterSortDir(d); }}
+          aria-label="Sort roster"
+        >
+          {rosterTeam !== 'Statisticians' && <option value="level:asc">Sort: Level (Varsity first)</option>}
+          <option value="last:asc">Sort: Name (A–Z)</option>
+          <option value="last:desc">Sort: Name (Z–A)</option>
+          <option value="grade:asc">Sort: Grade (Senior–Freshman)</option>
+        </select>
+        {(() => {
+          const isStats = rosterTeam === 'Statisticians';
+          const source = isStats ? STATISTICIANS : ROSTER;
+          const filtered = source.filter((p) =>
+            (isStats || rosterTeam === 'All' || p.team === rosterTeam) &&
+            (isStats || rosterLevel === 'All' || p.level === rosterLevel) &&
+            (rosterGrade === 'All' || p.grade === rosterGrade)
+          );
+          const sortKey = isStats && ['level', 'team'].includes(rosterSortKey) ? 'last' : rosterSortKey;
+          const sorted = [...filtered].sort((a, b) => compareWrestlers(a, b, sortKey, rosterSortDir));
+          const canTruncate = !isStats && rosterTeam === 'All' && rosterLevel === 'All' && rosterGrade === 'All' && sorted.length > ROSTER_PREVIEW_COUNT;
+          const visible = canTruncate && !rosterExpanded ? sorted.slice(0, ROSTER_PREVIEW_COUNT) : sorted;
+          const nameCell = (p) => (PORTRAIT_SLUGS.has(p.slug) ? (
+            <button type="button" className={styles.rosterPortraitBtn} onClick={() => setPortraitLightbox(p)}>{p.first} {p.last}</button>
+          ) : <>{p.first} {p.last}</>);
+          return (
+            <>
+              <table className={`${styles.scheduleTable} ${styles.rosterTable}`}>
+                <thead>
+                  <tr>
+                    <th><button type="button" className={styles.sortBtn} onClick={() => handleRosterSort('last')}>{isStats ? 'Name' : 'Wrestler'}{rosterSortArrow('last')}</button></th>
+                    <th><button type="button" className={styles.sortBtn} onClick={() => handleRosterSort('grade')}>Grade{rosterSortArrow('grade')}</button></th>
+                    {!isStats && <th><button type="button" className={styles.sortBtn} onClick={() => handleRosterSort('team')}>Team{rosterSortArrow('team')}</button></th>}
+                    {!isStats && <th><button type="button" className={styles.sortBtn} onClick={() => handleRosterSort('level')}>Level{rosterSortArrow('level')}</button></th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {visible.map((p) => (
+                    <tr key={p.slug} id={`roster-${p.slug}`}>
+                      <td data-label={isStats ? 'Name' : 'Wrestler'}>{nameCell(p)}</td>
+                      <td data-label="Grade">{p.grade}</td>
+                      {!isStats && <td data-label="Team">{p.team}</td>}
+                      {!isStats && <td data-label="Level">{p.level}</td>}
+                    </tr>
+                  ))}
+                  {visible.length === 0 && (
+                    <tr><td colSpan={4}>No one matches those filters.</td></tr>
+                  )}
+                </tbody>
+              </table>
+              {canTruncate && (
+                <button type="button" className={styles.rosterExpandBtn} onClick={() => setRosterExpanded((v) => !v)}>
+                  {rosterExpanded ? 'Show Fewer ↑' : `Show All ${sorted.length} Wrestlers ↓`}
+                </button>
+              )}
+            </>
+          );
+        })()}
+        <p className={styles.sampleCaption}>
+          {rosterTeam === 'Statisticians'
+            ? 'Team statisticians keep the books at duals and tournaments.'
+            : 'Level is the coaching staff’s designation; lineups and weight classes are set through the season. Roster subject to change.'}
+        </p>
+        {portraitLightbox && (
+          <Lightbox
+            images={[{
+              src: `/photos/wrestling-media-day/${portraitLightbox.slug}.jpg`,
+              alt: `${portraitLightbox.first} ${portraitLightbox.last} — Media Day portrait, Bridgewater-Raritan Panther Wrestling, Zarcone Photography`,
+            }]}
+            currentIndex={0}
+            onClose={() => setPortraitLightbox(null)}
+            onPrev={() => {}}
+            onNext={() => {}}
+          />
+        )}
       </section>
 
       {/* ── Featured Wrestler ─────────────────────────────────────── */}

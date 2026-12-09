@@ -344,3 +344,15 @@ Independent ZP media hub — never call it "official" or a "partnership" on the 
 | Any photo on the page | `lib/girlsBasketballImages.js` → `IMAGE_SLOTS` | Put the file in `public/photos/girls-basketball/`, set `src` + `alt`. Placeholder disappears automatically. Setting `hero.src` also needs an `openGraph.images` entry in the page's `layout.jsx`. |
 
 `npm test` validates every one of these files (`tests/girlsBasketball.test.mjs`), so a bad edit stops `ship-website.command` before deploy.
+
+---
+
+## BRHS Wrestling hub — roster & Media Day portraits (added 2026-12-09)
+
+**Roster data:** `lib/wrestlingRoster.js` (`WRESTLERS_2026_27`, `STATISTICIANS_2026_27`). Source: Coach Murphy's official roster sheet. Fields allowed: `first`, `last`, `grade`, `team` (Boys/Girls), `level` (Varsity / JV/Varsity / JV). No middle names, injuries, weights/lineups, or contact info: the file ships to the browser. `npm test` (`tests/wrestlingRoster.test.mjs`) blocks the deploy if a disallowed field appears.
+
+**Add a Media Day portrait:**
+1. Export from Lightroom as `public/photos/wrestling-media-day/{first-last}.jpg`: lowercase, hyphens, no punctuation (e.g. `trent-levash.jpg`, `paul-henrich-ruiz.jpg`, `bramayha-linares-rivera.jpg`). ~1600px long side.
+2. Add the same slug to `PORTRAIT_SLUGS` in `lib/wrestlingRoster.js`: `new Set(['trent-levash', 'eli-barnwell'])`.
+3. That wrestler's name on the roster becomes underlined and opens the portrait. The intro line switches to "tap to view" automatically.
+4. `npm test`, then ship.
