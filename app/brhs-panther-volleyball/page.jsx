@@ -277,6 +277,10 @@ const STAT_BAR = [
   // season record — the state-sectional-playoff-win-over-Hillsborough claim
   // in the sub-copy is still accurate (2-1 second-round win, per the same
   // match log) and is unchanged.
+  // SOURCE DISAGREEMENT flagged 2026-12-14 sweep (spot-check): NJRB's 2024-25 BR girls volleyball page
+  // (njrecordbook.com/girls-volleyball/2024-2025/bridgewater-raritan) shows RECORD 15-13 (28 played, 3-7
+  // division) vs MaxPreps' 11-12 (23 matches) used here. NJRB also lists the Hillsborough playoff win as the
+  // NJSIAA 'Quarterfinal Round' (W). Not changed - Tom's call (Todoist). Sub-copy claim still holds on both.
   { num: '11-12', label: '2024 Season Record', sub: 'Included a state sectional playoff win over Hillsborough' },
   // Corrected 2026-12-07 sweep (verification spot-check): sub previously said
   // 'at Montgomery' / 'at Hillsborough', but both 2025 playoff matches were BR
