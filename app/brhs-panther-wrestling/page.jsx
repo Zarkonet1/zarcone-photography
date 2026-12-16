@@ -72,6 +72,8 @@ const RESULTS_2025_26 = [
 // lib/articles.js — so the array below does NOT need to be kept in manual
 // chronological order.
 const ARTICLES = [
+  { title: 'State Championships Are The Focus This Wrestling Season At Bridgewater-Raritan High School', source: 'BRHS Athletics', url: 'https://www.brrsd.org/o/brrhs/article/3663265', date: '2026-12-14' /* added 2026-12-16 sweep. Season preview with projected lineup (read on the vh.brrsd.org mirror). It gives the Dessino as 'Saturday, December 13'; the boys event was Sat Dec 12. */ },
+  { title: 'Panther Wrestling Opens Season With Championship Performances At Mike Dessino Invitational', source: 'TAPinto', url: 'https://www.tapinto.net/towns/bridgewater-and-raritan-borough/sections/sports/articles/panther-wrestling-opens-season-with-championship-performances-at-mike-dessino-invitational', date: '2026-12-14' /* added 2026-12-16 sweep. Byline Tom Zarcone; JSON-LD datePublished 2026-12-14. Only source found for the Dec 13 girls event. */ },
   { title: 'Central Jersey Wrestling: Bridgewater-Raritan Wins Dessino Invitational, McCann Named Upper Weight Outstanding Wrestler', source: 'MyCentralJersey', url: 'https://sports.yahoo.com/high-school-sports/articles/central-jersey-wrestling-tournament-roundup-001305370.html', date: '2026-12-12' /* added 2026-12-14 on Tom's question; syndicated MyCentralJersey/Home News Tribune piece (Andy Mendlowitz), UTC stamp Dec 13 00:13 = Dec 12 ET. Corroborated by NJ.com 'Bridgewater-Raritan wrestling wins team race at Mike Dessino Invitational' (via NewsBreak). */ },
   { title: 'Mike Dessino Invitational: Full Medal-Match Results', source: 'MyCentralJersey', url: 'https://sports.yahoo.com/wrestling/articles/wrestling-results-middlesex-somerset-hunterdon-223513482.html', date: '2026-12-12' },
   { title: 'Two Bridgewater-Raritan Wrestlers Earn State Medals At 2026 Tournament', source: 'Patch', url: 'https://patch.com/new-jersey/bridgewater/two-bridgewater-raritan-wrestlers-earn-state-medals-2026-tournament', date: '2026-03-16' /* corrected 2026-08-18: article:published_time metadata + byline both read Mon, Mar 16 2026 4:37pm ET; page previously had 03-17 */ },
@@ -201,7 +203,7 @@ function compareWrestlers(a, b, key, dir) {
 const FEATURED_WRESTLER = {
   name: 'Trent Levash',
   detail: 'Senior · Heavyweight',
-  bio: 'A two-time District 14 champion (215 lbs in 2025, heavyweight in 2026) who won the Region 4 title at heavyweight to improve to 29-1 this season, then placed 6th at the 2026 NJSIAA Individual Tournament at Boardwalk Hall. "We get Trent back for two more years," Coach Murphy said in March 2025, after Levash\'s sophomore season — those two seasons were 2025-26 and the 2026-27 campaign, his senior year and last shot at a state title.',
+  bio: 'A two-time District 14 champion (215 lbs in 2025, heavyweight in 2026) who won the Region 4 title at heavyweight to improve to 29-1 in the 2025-26 season, then placed 6th at the 2026 NJSIAA Individual Tournament at Boardwalk Hall. "We get Trent back for two more years," Coach Murphy said in March 2025, after Levash\'s sophomore season — those two seasons were 2025-26 and the 2026-27 campaign, his senior year and last shot at a state title.',
 };
 
 // Mirrors football's gallery pills (2026-11-12): last season's SmugMug archive
