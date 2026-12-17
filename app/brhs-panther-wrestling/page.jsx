@@ -31,6 +31,11 @@ const SEASON_GALLERY_URL = 'https://zarconephotography.smugmug.com/2025-2026-BRH
 
 // Only genuine wrestling action photos — no cross-sport placeholders.
 const PHOTOS = [
+  // Dec 16, 2026 vs. Immaculata
+  { src: '/photos/SPORTS-wrestling-immaculata-0022.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-immaculata-0016.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-immaculata-0006.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-immaculata-0065.jpg', width: 2400, height: 1920 },
   { src: '/photos/wrestling-throw-hero.jpg', width: 1920, height: 1080, size: 'wide' },
   { src: '/photos/i-dkcFTnj.jpg', width: 2400, height: 1920 },
   { src: '/photos/i-wBrCNrq.jpg', width: 2400, height: 1920 },
@@ -394,7 +399,7 @@ export default function BRHSPantherWrestlingPage() {
           nextGame={DASHBOARD_NEXT_GAME}
           lastPlayedGame={DASHBOARD_LAST_PLAYED}
           latestGallery={null}
-          bgPhotoSrc="/photos/wrestling-throw-hero.jpg"
+          bgPhotoSrc="/photos/wrestling-hero-immaculata.jpg"
           teamName="Bridgewater-Raritan Panther Wrestling"
           teamMatchupName="Bridgewater-Raritan Panthers"
           pageTitle="Bridgewater-Raritan Panther Wrestling 2026–27"
