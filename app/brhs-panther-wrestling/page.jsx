@@ -211,7 +211,11 @@ const FEATURED_WRESTLER = {
 // as a live pill, then a pending pill until 2026-27 Pic-Time galleries post.
 // When the Media Day gallery (Dec 8-9) is up, add it here as
 // { label: '2026-27 Media Day', status: 'live', href: '<Pic-Time URL>' }.
+const LATEST_GALLERY_URL = 'https://galleries.zarconephotography.com/client/20261216-brhs-wrestling-vs-immaculata';
 const SEASONS = [
+  // Newest first. Add each new 2026-27 Pic-Time gallery above this line and
+  // point LATEST_GALLERY_URL (float "View Latest Photos" CTA) at it.
+  { label: 'Dec 16 vs. Immaculata', status: 'live', href: LATEST_GALLERY_URL },
   { label: '2025–26 Matches', status: 'live', href: SEASON_GALLERY_URL },
 ];
 
@@ -920,7 +924,7 @@ export default function BRHSPantherWrestlingPage() {
       </section>
 
       {/* ── Persistent CTA — photos are always one click away ────── */}
-      <a href={SEASON_GALLERY_URL} target="_blank" rel="noopener noreferrer" className={styles.floatCta}>
+      <a href={LATEST_GALLERY_URL} target="_blank" rel="noopener noreferrer" className={styles.floatCta}>
         <span className={styles.floatCtaLong}>View Latest Photos</span>
         <span className={styles.floatCtaShort}>Photos</span>
       </a>
