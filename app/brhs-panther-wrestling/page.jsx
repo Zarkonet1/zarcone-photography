@@ -206,10 +206,25 @@ function compareWrestlers(a, b, key, dir) {
 }
 
 // Real, sourced returning wrestler — rotates weekly once dual meets begin.
+// Week of Dec 14, 2026: Matthew McCann (Tom's pick). 2025-26 numbers are from
+// BRHS Athletics' Dec 14, 2026 season preview (brrsd.org article 3663265):
+// 45-6 at 165, 1st District 14, 3rd Region 4, 2nd SCIAA, 8th NJSIAA state.
+// Dessino result: same article + MyCentralJersey Dec 12 roundup. The Dec 16
+// dual win is Tom's report (the team score is on the schedule, not here).
+// Previous feature: Trent Levash (Senior · Heavyweight, 6th at states).
 const FEATURED_WRESTLER = {
-  name: 'Trent Levash',
-  detail: 'Senior · Heavyweight',
-  bio: 'A two-time District 14 champion (215 lbs in 2025, heavyweight in 2026) who won the Region 4 title at heavyweight to improve to 29-1 in the 2025-26 season, then placed 6th at the 2026 NJSIAA Individual Tournament at Boardwalk Hall. "We get Trent back for two more years," Coach Murphy said in March 2025, after Levash\'s sophomore season — those two seasons were 2025-26 and the 2026-27 campaign, his senior year and last shot at a state title.',
+  name: 'Matthew McCann',
+  detail: 'Senior · 190 lbs',
+  photo: { src: '/photos/wrestling-featured-mccann.jpg', width: 2000, height: 1600, alt: 'Bridgewater-Raritan senior Matthew McCann controlling an opponent at Immaculata, December 16, 2026 — Zarcone Photography' },
+  statsLabel: '2025–26 season (at 165 lbs)',
+  stats: [
+    { num: '45–6', label: 'Record' },
+    { num: '8th', label: 'NJSIAA State' },
+    { num: '3rd', label: 'Region 4' },
+    { num: '1st', label: 'District 14' },
+    { num: '2nd', label: 'SCIAA' },
+  ],
+  bio: 'One of the Panthers\' two returning state medalists and a senior leader at 190 pounds this season. Last winter, as the 13th seed at 165, McCann went 45-6, won the District 14 title, placed third at Region 4 and earned a medal in Atlantic City — clinching it in the blood round by rallying from seven points down with ten straight points and a sudden-victory takedown at 6:57, then finishing 8th. He opened 2026-27 by winning the 190-pound title at the Mike Dessino Invitational with three pins, earning Upper Weight Outstanding Wrestler honors, and followed it with a win at Immaculata in the regular-season opener on Dec. 16. "That is my goal: a state championship," McCann told BRHS Athletics.',
 };
 
 // Mirrors football's gallery pills (2026-11-12): last season's SmugMug archive
@@ -665,13 +680,37 @@ export default function BRHSPantherWrestlingPage() {
             <span className={styles.eyebrowRed}>Season Spotlight</span>
             <h2 className={styles.sectionH2} style={{ marginTop: 12 }}>Featured <em>Wrestler</em></h2>
           </div>
-          <p className={styles.sectionSub}>One athlete, one story — rotating weekly once dual meets begin. Heading into 2026-27:</p>
+          <p className={styles.sectionSub}>One athlete, one story — rotating weekly now that dual meets have begun.</p>
         </div>
-        <div className={styles.spotlightWrap}>
-          <div className={styles.spotlightBadge}>{FEATURED_WRESTLER.name.split(' ').map(n => n[0]).join('')}</div>
+        <div className={`${styles.spotlightWrap} ${FEATURED_WRESTLER.photo ? styles.spotlightWrapPhoto : ''}`}>
+          {FEATURED_WRESTLER.photo ? (
+            <Image
+              className={styles.spotlightPhoto}
+              src={FEATURED_WRESTLER.photo.src}
+              alt={FEATURED_WRESTLER.photo.alt}
+              width={FEATURED_WRESTLER.photo.width}
+              height={FEATURED_WRESTLER.photo.height}
+              sizes="(max-width: 700px) 90vw, 400px"
+            />
+          ) : (
+            <div className={styles.spotlightBadge}>{FEATURED_WRESTLER.name.split(' ').map(n => n[0]).join('')}</div>
+          )}
           <div>
             <div className={styles.spotlightName}>{FEATURED_WRESTLER.name}</div>
             <div className={styles.spotlightClass}>{FEATURED_WRESTLER.detail}</div>
+            {FEATURED_WRESTLER.stats && (
+              <div className={styles.spotlightStatsWrap}>
+                <div className={styles.spotlightStatsLabel}>{FEATURED_WRESTLER.statsLabel}</div>
+                <div className={styles.spotlightStats}>
+                  {FEATURED_WRESTLER.stats.map(s => (
+                    <div key={s.label} className={styles.spotlightStat}>
+                      <span className={styles.spotlightStatNum}>{s.num}</span>
+                      <span className={styles.spotlightStatLabel}>{s.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             <p className={styles.spotlightBio}>{FEATURED_WRESTLER.bio}</p>
             <p className={styles.spotlightNote}>Spotlight rotates to a new wrestler each week once the season is underway.</p>
           </div>
