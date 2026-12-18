@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { SCHEDULE_2026_27, countedGames } from '../lib/girlsBasketballSchedule.js';
+import { SCHEDULE_2026_27, countedGames, divisionGamesPlayed } from '../lib/girlsBasketballSchedule.js';
 import { GALLERIES_2026_27, getLatestGallery } from '../lib/girlsBasketballGalleries.js';
 import { TEAM_LEADERS_2026_27, BOX_SCORES_2026_27 } from '../lib/girlsBasketballStats.js';
 import { IMAGE_SLOTS } from '../lib/girlsBasketballImages.js';
@@ -107,6 +107,14 @@ test('standings only populate with an as-of date and a source', () => {
     for (const t of OTHER_DIVISION_TEAMS_2026_27) assert.ok(t.team && t.source);
   }
   assert.ok(['2025-26', '2026-27'].includes(CONFERENCE.divisionConfirmedFor));
+});
+
+test('division record counts Raritan Division games only', () => {
+  const opponents = SCHEDULE_2026_27.map((g) => g.opponent.replace(/^(vs|at) /, ''));
+  for (const t of OTHER_DIVISION_TEAMS_2026_27) assert.ok(opponents.includes(t.team), `${t.team} must match a schedule opponent name`);
+  const played = divisionGamesPlayed(OTHER_DIVISION_TEAMS_2026_27).map((g) => g.opponent);
+  assert.ok(played.includes('vs Hunterdon Central'));
+  assert.ok(!played.includes('at Rutgers Prep'), 'Rutgers Prep is Skyland Delaware, not Raritan');
 });
 
 test('hub status is a known value', () => {

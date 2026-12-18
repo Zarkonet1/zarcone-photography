@@ -39,7 +39,7 @@ import { getRecord, getNextGame, getLastPlayedGame, resolveScheduleDate, ordinal
 import { sortArticlesByDate, isRecentArticle } from '@/lib/articles';
 import { slugifyPlayerName, jumpToPlayerAnchor } from '@/lib/players';
 import { deriveTeamStats } from '@/lib/teamStats';
-import { SCHEDULE_2026_27, countedGames } from '@/lib/girlsBasketballSchedule';
+import { SCHEDULE_2026_27, countedGames, divisionGamesPlayed } from '@/lib/girlsBasketballSchedule';
 import { GALLERIES_2026_27, getLatestGallery } from '@/lib/girlsBasketballGalleries';
 import { TEAM_LEADERS_2026_27, BOX_SCORES_2026_27 } from '@/lib/girlsBasketballStats';
 import { IMAGE_SLOTS, portraitSrc } from '@/lib/girlsBasketballImages';
@@ -104,16 +104,16 @@ const ROSTER_HAS_HEIGHT = ROSTER.some((p) => p.height);
 const ROSTER_HAS_POSITION = ROSTER.some((p) => p.position);
 const ROSTER_HAS_STATS = ROSTER.some((p) => p.stats && p.stats.ppg != null);
 
-const LEAGUE_PLAYED = COUNTED.filter((g) => g.league && g.result);
+const DIVISION_PLAYED = divisionGamesPlayed(OTHER_DIVISION_TEAMS_2026_27);
 const BR_STANDINGS_ROW = {
   team: 'Bridgewater-Raritan',
   current: true,
-  confWins: LEAGUE_PLAYED.filter((g) => g.result.win === true).length,
-  confLosses: LEAGUE_PLAYED.filter((g) => g.result.win === false).length,
+  confWins: DIVISION_PLAYED.filter((g) => g.result.win === true).length,
+  confLosses: DIVISION_PLAYED.filter((g) => g.result.win === false).length,
   wins: TEAM_STATS ? TEAM_STATS.wins : 0,
   losses: TEAM_STATS ? TEAM_STATS.losses : 0,
 };
-const STANDINGS_READY = OTHER_DIVISION_TEAMS_2026_27.length > 0 && LEAGUE_PLAYED.length > 0;
+const STANDINGS_READY = OTHER_DIVISION_TEAMS_2026_27.length > 0 && DIVISION_PLAYED.length > 0;
 const STANDINGS = [BR_STANDINGS_ROW, ...OTHER_DIVISION_TEAMS_2026_27].sort(
   (a, b) => b.confWins - b.confLosses - (a.confWins - a.confLosses) || b.wins - a.wins
 );
@@ -436,7 +436,7 @@ export default function BRHSPantherGirlsBasketballPage() {
         <div className={vb.sectionHead}>
           <div>
             <span className={vb.eyebrowRed}>{DIVISION_TEXT}</span>
-            <h2 className={vb.sectionH2} style={{ marginTop: 12 }}>Conference <em>Standings</em></h2>
+            <h2 className={vb.sectionH2} style={{ marginTop: 12 }}>Division <em>Standings</em></h2>
           </div>
           <p className={vb.sectionSub}>
             Bridgewater-Raritan plays in the {CONFERENCE.conference}
@@ -448,26 +448,26 @@ export default function BRHSPantherGirlsBasketballPage() {
         {STANDINGS_READY ? (
           <>
             <table className={vb.scheduleTable}>
-              <thead><tr><th>Team</th><th>Conference</th><th>Overall</th></tr></thead>
+              <thead><tr><th>Team</th><th>Division</th><th>Overall</th></tr></thead>
               <tbody>
                 {STANDINGS.map((t, i) => (
                   <tr key={i} className={t.current ? vb.standingsActive : ''}>
                     <td data-label="Team" className={t.current ? vb.standingsTeamActive : vb.standingsTeam}>{t.team}</td>
-                    <td data-label="Conference" className={vb.standingsRecord}>{t.confWins}-{t.confLosses}</td>
+                    <td data-label="Division" className={vb.standingsRecord}>{t.confWins}-{t.confLosses}</td>
                     <td data-label="Overall" className={vb.standingsRecord}>{t.wins}-{t.losses}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
             <p className={vb.sampleCaption}>
-              Standings as of {fmtIso(STANDINGS_AS_OF)}. Bridgewater-Raritan’s record is computed from the schedule above; other teams’ records are from MaxPreps and NJ Record Book.
+              Standings as of {fmtIso(STANDINGS_AS_OF)}. Division column counts {CONFERENCE.division} games only. Bridgewater-Raritan’s record is computed from the schedule above; other teams’ records are from NJ Record Book.
             </p>
           </>
         ) : (
           <div className={styles.emptyPanel}>
             <span className={styles.emptyKicker}>Standings</span>
-            <p className={styles.emptyTitle}>Posted once conference play begins</p>
-            <p className={styles.emptyBody}>We only show standings that can be checked against a public source. They will fill in after the first league games are played.</p>
+            <p className={styles.emptyTitle}>Posted once division play begins</p>
+            <p className={styles.emptyBody}>We only show standings that can be checked against a public source. They will fill in after the first division games are played.</p>
             <p className={styles.emptyMeta}>{checkedLine('standings')}</p>
           </div>
         )}
