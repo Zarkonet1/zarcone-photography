@@ -108,21 +108,31 @@
 @media (max-width: 640px) {
   .card {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
   }
+  /* column layout: a flex-basis here would set HEIGHT and leave a blank gap */
+  .copy,
   .form {
-    flex-basis: 100%;
+    flex: none;
+    min-width: 0;
   }
 }
 
 /* Stacked layout regardless of viewport — used inside the narrow toast card */
 .compact {
   flex-direction: column;
+  flex-wrap: nowrap;
   align-items: stretch;
   gap: 12px;
   padding: 16px 18px;
+  margin-bottom: 0;
+}
+/* column layout: a flex-basis here would set HEIGHT and leave a blank gap */
+.compact .copy {
+  flex: none;
 }
 .compact .form {
-  flex-basis: auto;
+  flex: none;
   min-width: 0;
 }

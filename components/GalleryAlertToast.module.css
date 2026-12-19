@@ -1,6 +1,6 @@
 .toastWrap {
   position: fixed;
-  top: 112px;
+  top: 128px; /* keeps the close button (-14px) clear of the 108px nav + Upcoming bar */
   right: 24px;
   z-index: 60;
   width: 320px;
@@ -43,7 +43,7 @@
 @media (max-width: 480px) {
   .toastWrap {
     top: auto;
-    bottom: 16px;
+    bottom: 170px; /* sits above the Photos button and chat bubble, which stack up to 150px */
     right: 16px;
     left: 16px;
     width: auto;
