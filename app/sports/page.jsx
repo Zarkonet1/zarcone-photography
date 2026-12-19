@@ -9,7 +9,7 @@ import styles from './page.module.css';
 
 const CATEGORIES = ['All', 'Football', 'Wrestling', 'Volleyball', 'Softball', 'Lacrosse', 'Basketball', 'Gymnastics', 'Baseball', 'Track', 'Swimming', 'More Sports'];
 
-// Curated sports portfolio (2026-10-27; +4 BRHS swimming 2026-12-03; +3 wrestling vs. Immaculata 2026-12-17): 43 picks in a fixed order, best first.
+// Curated sports portfolio (2026-10-27; +4 BRHS swimming 2026-12-03; +3 wrestling vs. Immaculata 2026-12-17; Bernards throw took slot 5 and Immaculata 0006 came out 2026-12-18): 43 picks in a fixed order, best first.
 // PHOTOS is in reading order; toColumns() deals it into 3 height-balanced
 // columns so the grid reads left-to-right, best first (phones stack the
 // columns). The lightbox keeps reading order. To add or swap
@@ -20,7 +20,7 @@ const PHOTOS = [
   { src: '/photos/ZP Web - 99.jpg', width: 3062, height: 2450, sport: 'Lacrosse', category: 'Lacrosse' },
   { src: '/photos/SPORTS-Zarcone-Photography-0073-2.jpg', width: 1066, height: 1600, sport: 'Football', category: 'Football' },
   { src: '/photos/SPORTS-Zarcone-Photography-0125.jpg', width: 1066, height: 1600, sport: 'Volleyball', category: 'Volleyball' },
-  { src: '/photos/SPORTS-wrestling-immaculata-0022.jpg', width: 2400, height: 1920, sport: 'Wrestling', category: 'Wrestling' },
+  { src: '/photos/SPORTS-wrestling-bernards-0024.jpg', width: 2400, height: 1920, sport: 'Wrestling', category: 'Wrestling' },
   { src: '/photos/ZP Web - 102.jpg', width: 3140, height: 2512, sport: 'Wrestling', category: 'Wrestling' },
   { src: '/photos/BRHS-boys-swimming-butterfly.jpg', width: 2400, height: 1921, sport: 'BRHS Boys Swimming', category: 'Swimming' },
   { src: '/photos/SPORTS-Zarcone-Photography-123.jpg', width: 1600, height: 1279, sport: 'Gymnastics', category: 'Gymnastics' },
@@ -40,7 +40,7 @@ const PHOTOS = [
   { src: '/photos/ZP Web - 2.jpg', width: 3087, height: 3859, sport: 'Track', category: 'Track' },
   { src: '/photos/BRHS-boys-swimming-goggles.jpg', width: 1918, height: 2400, sport: 'BRHS Boys Swimming', category: 'Swimming' },
   { src: '/photos/ZP Web - 104.jpg', width: 3237, height: 2590, sport: 'Wrestling', category: 'Wrestling' },
-  { src: '/photos/SPORTS-wrestling-immaculata-0006.jpg', width: 2400, height: 1920, sport: 'Wrestling', category: 'Wrestling' },
+  { src: '/photos/SPORTS-wrestling-immaculata-0022.jpg', width: 2400, height: 1920, sport: 'Wrestling', category: 'Wrestling' },
   { src: '/photos/SPORTS-Zarcone-Photography-45.jpg', width: 1600, height: 1066, sport: 'Football', category: 'Football' },
   { src: '/photos/SPORTS-Zarcone-Photography-0024.jpg', width: 1279, height: 1600, sport: 'Lacrosse', category: 'Lacrosse' },
   { src: '/photos/SPORTS-softball-home-plate-dust.jpg', width: 2576, height: 2061, sport: 'Softball', category: 'Softball' },

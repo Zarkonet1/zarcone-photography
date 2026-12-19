@@ -75,7 +75,7 @@ const WORK_GRID = [
   { src: '/photos/PORTRAIT-gymnast-beam.jpg', alt: 'Gymnast portrait on the balance beam — Zarcone Photography, Bridgewater NJ' },
   { src: '/photos/EVENT-wedding-rings-detail.jpg', alt: 'Wedding ring detail photo — Zarcone Photography NJ event photographer' },
   { src: '/photos/danielle-portrait.jpg', alt: 'Senior portrait session — Zarcone Photography, Bridgewater NJ' },
-  { src: '/photos/SPORTS-wrestling-immaculata-0022.jpg', alt: 'High school wrestling takedown, BRHS Panther Wrestling — Zarcone Photography NJ sports photographer' },
+  { src: '/photos/SPORTS-wrestling-bernards-0033.jpg', alt: 'High school wrestler flexes after his win, BRHS Panther Wrestling — Zarcone Photography NJ sports photographer' },
 ];
 
 function shuffle(arr) {

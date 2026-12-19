@@ -31,6 +31,13 @@ const SEASON_GALLERY_URL = 'https://zarconephotography.smugmug.com/2025-2026-BRH
 
 // Only genuine wrestling action photos — no cross-sport placeholders.
 const PHOTOS = [
+  // Dec 18, 2026 vs. Bernards
+  { src: '/photos/SPORTS-wrestling-bernards-0024.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-bernards-0067.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-bernards-0033.jpg', width: 1920, height: 2400 },
+  { src: '/photos/SPORTS-wrestling-bernards-0046.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-bernards-girls.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-bernards-0061.jpg', width: 1920, height: 2400 },
   // Dec 16, 2026 vs. Immaculata
   { src: '/photos/SPORTS-wrestling-immaculata-0022.jpg', width: 2400, height: 1920 },
   { src: '/photos/SPORTS-wrestling-immaculata-0016.jpg', width: 2400, height: 1920 },
@@ -224,18 +231,19 @@ const FEATURED_WRESTLER = {
     { num: '1st', label: 'District 14' },
     { num: '2nd', label: 'SCIAA' },
   ],
-  bio: 'One of the Panthers\' two returning state medalists and a senior leader at 190 pounds this season. Last winter, as the 13th seed at 165, McCann went 45-6, won the District 14 title, placed third at Region 4 and earned a medal in Atlantic City — clinching it in the blood round by rallying from seven points down with ten straight points and a sudden-victory takedown at 6:57, then finishing 8th. He opened 2026-27 by winning the 190-pound title at the Mike Dessino Invitational with three pins, earning Upper Weight Outstanding Wrestler honors, and followed it with a win at Immaculata in the regular-season opener on Dec. 16. "That is my goal: a state championship," McCann told BRHS Athletics.',
+  bio: 'One of the Panthers\' two returning state medalists and a senior leader at 190 pounds this season. Last winter, as the 13th seed at 165, McCann went 45-6, won the District 14 title, placed third at Region 4 and earned a medal in Atlantic City — clinching it in the blood round by rallying from seven points down with ten straight points and a sudden-victory takedown at 6:57, then finishing 8th. He opened 2026-27 by winning the 190-pound title at the Mike Dessino Invitational with three pins, earning Upper Weight Outstanding Wrestler honors, and followed it with a win at Immaculata in the regular-season opener on Dec. 16 and a pin in 2:59 against Bernards on Dec. 18. "That is my goal: a state championship," McCann told BRHS Athletics.',
 };
 
 // Mirrors football's gallery pills (2026-11-12): last season's SmugMug archive
 // as a live pill, then a pending pill until 2026-27 Pic-Time galleries post.
 // When the Media Day gallery (Dec 8-9) is up, add it here as
 // { label: '2026-27 Media Day', status: 'live', href: '<Pic-Time URL>' }.
-const LATEST_GALLERY_URL = 'https://galleries.zarconephotography.com/client/20261216-brhs-wrestling-vs-immaculata';
+const LATEST_GALLERY_URL = 'https://galleries.zarconephotography.com/client/20261218-brhs-wrestling-v-bernards';
 const SEASONS = [
   // Newest first. Add each new 2026-27 Pic-Time gallery above this line and
   // point LATEST_GALLERY_URL (float "View Latest Photos" CTA) at it.
-  { label: 'Dec 16 vs. Immaculata', status: 'live', href: LATEST_GALLERY_URL },
+  { label: 'Dec 18 vs. Bernards', status: 'live', href: LATEST_GALLERY_URL },
+  { label: 'Dec 16 vs. Immaculata', status: 'live', href: 'https://galleries.zarconephotography.com/client/20261216-brhs-wrestling-vs-immaculata' },
   { label: '2025–26 Matches', status: 'live', href: SEASON_GALLERY_URL },
 ];
 
@@ -414,7 +422,7 @@ export default function BRHSPantherWrestlingPage() {
           nextGame={DASHBOARD_NEXT_GAME}
           lastPlayedGame={DASHBOARD_LAST_PLAYED}
           latestGallery={null}
-          bgPhotoSrc="/photos/wrestling-hero-immaculata.jpg"
+          bgPhotoSrc="/photos/wrestling-hero-bernards.jpg"
           teamName="Bridgewater-Raritan Panther Wrestling"
           teamMatchupName="Bridgewater-Raritan Panthers"
           pageTitle="Bridgewater-Raritan Panther Wrestling 2026–27"
