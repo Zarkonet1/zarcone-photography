@@ -1485,7 +1485,7 @@ a.latestItem:hover { background: rgba(255,255,255,0.05); }
 /* ─── Persistent "View Latest Photos" floating CTA ──────────────────── */
 .floatCta {
   position: fixed;
-  right: 28px;
+  right: 100px; /* clears the 60px chat bubble (components/ChatWidget) at right: 24px */
   bottom: 28px;
   z-index: 60;
   display: inline-flex;
@@ -1505,10 +1505,12 @@ a.latestItem:hover { background: rgba(255,255,255,0.05); }
 .floatCta:hover { transform: translateY(-2px); background: var(--mw-blue-dark); }
 .floatCtaShort { display: none; }
 @media (max-width: 640px) {
-  .floatCta { right: 16px; bottom: 16px; padding: 13px 16px; font-size: 11px; }
+  .floatCta { right: 100px; bottom: 16px; padding: 13px 16px; font-size: 11px; }
   .floatCtaLong { display: none; }
   .floatCtaShort { display: inline; }
 }
+/* Phones: ChatWidget moves up to bottom: 90px, so the button goes back to the corner */
+@media (max-width: 480px) { .floatCta { right: 16px; } }
 
 /* ─── Result win/loss coloring for playoff run table ─────────────────── */
 .resultWin { color: #7fd99a !important; font-weight: 800; }
