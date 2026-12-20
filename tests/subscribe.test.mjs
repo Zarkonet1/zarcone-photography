@@ -9,6 +9,20 @@ beforeEach(() => { saved = process.env.RESEND_API_KEY; process.env.RESEND_API_KE
 afterEach(() => { net?.restore(); log.restore(); if (saved === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = saved; });
 
 const OK = () => ({ status: 200, body: { id: 'contact-id', object: 'contact' } });
+// The POST /contacts call (the route may first GET /segments).
+const contactCall = (calls) => calls.find((c) => c.method === 'POST' && /api\.resend\.com\/contacts$/.test(c.url));
+// Route-aware stub: GET /segments returns `segPages` in order; POST /contacts -> OK.
+const routed = (segPages) => {
+  let i = 0;
+  return (call) => {
+    if (call.method === 'GET' && /\/segments\?/.test(call.url)) {
+      const page = segPages[Math.min(i, segPages.length - 1)]; i += 1;
+      return typeof page === 'function' ? page() : { status: 200, body: page };
+    }
+    return OK();
+  };
+};
+const SEGS = (data, has_more = false) => ({ object: 'list', has_more, data });
 
 // Documents WHY the old call was wrong: the installed SDK (3.5.0) builds the
 // path from audienceId and strips `properties`.
@@ -25,9 +39,10 @@ test('subscribe: posts email + team/source properties to /contacts and succeeds'
   const res = await subscribe(jsonRequest('/api/subscribe', { email: 'pat@example.com', team: 'Football', source: 'Gallery Alert' }));
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { success: true });
-  assert.match(net.calls[0].url, /api\.resend\.com\/contacts$/);
-  assert.ok(!net.calls[0].url.includes('undefined'));
-  assert.deepEqual(net.calls[0].body, {
+  const c = contactCall(net.calls);
+  assert.ok(c, 'POST /contacts was made');
+  assert.ok(!c.url.includes('undefined'));
+  assert.deepEqual(c.body, {
     email: 'pat@example.com', unsubscribed: false, properties: { team: 'Football', source: 'Gallery Alert' },
   });
 });
@@ -86,12 +101,98 @@ test('subscribe: non-string team/source fall back to defaults', async () => {
   net = stubFetch(OK);
   const res = await subscribe(jsonRequest('/api/subscribe', { email: 'pat@example.com', team: { x: 1 }, source: 5 }));
   assert.equal(res.status, 200);
-  assert.deepEqual(net.calls[0].body.properties, { team: 'Unknown', source: 'Gallery Alert' });
+  assert.deepEqual(contactCall(net.calls).body.properties, { team: 'Unknown', source: 'Gallery Alert' });
+  assert.ok(!net.calls.some((c) => /\/segments/.test(c.url)), 'no segment lookup for Unknown team');
 });
 
 test("subscribe: apostrophe email (o'neil@example.com) is accepted", async () => {
   net = stubFetch(OK);
   const res = await subscribe(jsonRequest('/api/subscribe', { email: "o'neil@example.com", team: 'Football' }));
   assert.equal(res.status, 200);
-  assert.equal(net.calls[0].body.email, "o'neil@example.com");
+  assert.equal(contactCall(net.calls).body.email, "o'neil@example.com");
+});
+
+// ───── Team segment auto-filing (2026-12-19) ─────
+test('segment: "<Team> Parents" exists -> contact created WITH that segment in one call', async () => {
+  net = stubFetch(routed([SEGS([{ id: 'seg-other', name: 'Football Parents' }, { id: 'seg-wr', name: 'Wrestling Parents' }])]));
+  const res = await subscribe(jsonRequest('/api/subscribe', { email: 'pat@example.com', team: 'Wrestling', source: 'BRHS Panther Wrestling — Gallery Alert' }));
+  assert.equal(res.status, 200);
+  assert.match(net.calls[0].url, /api\.resend\.com\/segments\?limit=100$/);
+  const c = contactCall(net.calls);
+  assert.deepEqual(c.body.segments, [{ id: 'seg-wr' }]);
+  assert.deepEqual(c.body.properties, { team: 'Wrestling', source: 'BRHS Panther Wrestling — Gallery Alert' });
+});
+
+test('segment: name match is case-insensitive and trims whitespace', async () => {
+  net = stubFetch(routed([SEGS([{ id: 'seg-wr', name: '  wrestling PARENTS ' }])]));
+  const res = await subscribe(jsonRequest('/api/subscribe', { email: 'pat@example.com', team: 'Wrestling' }));
+  assert.equal(res.status, 200);
+  assert.deepEqual(contactCall(net.calls).body.segments, [{ id: 'seg-wr' }]);
+});
+
+test('segment: no matching segment -> sign-up still succeeds, no segments field', async () => {
+  net = stubFetch(routed([SEGS([{ id: 'seg-wr', name: 'Wrestling Parents' }])]));
+  const res = await subscribe(jsonRequest('/api/subscribe', { email: 'pat@example.com', team: 'Football' }));
+  assert.equal(res.status, 200);
+  assert.equal(contactCall(net.calls).body.segments, undefined);
+});
+
+test('segment: lookup error (401/500) never blocks the sign-up', async () => {
+  net = stubFetch(routed([() => ({ status: 500, body: { name: 'internal_server_error', message: 'x', statusCode: 500 } })]));
+  const res = await subscribe(jsonRequest('/api/subscribe', { email: 'pat@example.com', team: 'Wrestling' }));
+  assert.equal(res.status, 200);
+  assert.equal(contactCall(net.calls).body.segments, undefined);
+});
+
+test('segment: lookup network throw never blocks the sign-up', async () => {
+  net = stubFetch((call) => { if (call.method === 'GET') throw new Error('down'); return OK(); });
+  const res = await subscribe(jsonRequest('/api/subscribe', { email: 'pat@example.com', team: 'Wrestling' }));
+  assert.equal(res.status, 200);
+  assert.equal(contactCall(net.calls).body.segments, undefined);
+});
+
+test('segment: pages through results (has_more) to find the segment', async () => {
+  net = stubFetch(routed([
+    SEGS([{ id: 'seg-a', name: 'Football Parents' }], true),
+    SEGS([{ id: 'seg-wr', name: 'Wrestling Parents' }], false),
+  ]));
+  const res = await subscribe(jsonRequest('/api/subscribe', { email: 'pat@example.com', team: 'Wrestling' }));
+  assert.equal(res.status, 200);
+  const gets = net.calls.filter((c) => c.method === 'GET');
+  assert.equal(gets.length, 2);
+  assert.match(gets[1].url, /after=seg-a/);
+  assert.deepEqual(contactCall(net.calls).body.segments, [{ id: 'seg-wr' }]);
+});
+
+test('segment: create rejected WITH segment -> retried once WITHOUT segment and succeeds', async () => {
+  net = stubFetch((call) => {
+    if (call.method === 'GET') return { status: 200, body: SEGS([{ id: 'seg-wr', name: 'Wrestling Parents' }]) };
+    return call.body.segments
+      ? { status: 422, body: { name: 'validation_error', message: 'bad segments', statusCode: 422 } }
+      : OK();
+  });
+  const res = await subscribe(jsonRequest('/api/subscribe', { email: 'pat@example.com', team: 'Wrestling' }));
+  assert.equal(res.status, 200);
+  const posts = net.calls.filter((c) => c.method === 'POST');
+  assert.equal(posts.length, 2);
+  assert.deepEqual(posts[0].body.segments, [{ id: 'seg-wr' }]);
+  assert.equal(posts[1].body.segments, undefined);
+});
+
+test('segment: create fails with AND without segment -> reported as failure (502)', async () => {
+  net = stubFetch((call) => call.method === 'GET'
+    ? { status: 200, body: SEGS([{ id: 'seg-wr', name: 'Wrestling Parents' }]) }
+    : { status: 422, body: { name: 'validation_error', message: 'bad', statusCode: 422 } });
+  const res = await subscribe(jsonRequest('/api/subscribe', { email: 'pat@example.com', team: 'Wrestling' }));
+  assert.equal(res.status, 502);
+  assert.equal(net.calls.filter((c) => c.method === 'POST').length, 2);
+});
+
+test('segment: no segment matched -> a failed create is NOT retried', async () => {
+  net = stubFetch((call) => call.method === 'GET'
+    ? { status: 200, body: SEGS([]) }
+    : { status: 422, body: { name: 'validation_error', message: 'bad', statusCode: 422 } });
+  const res = await subscribe(jsonRequest('/api/subscribe', { email: 'pat@example.com', team: 'Wrestling' }));
+  assert.equal(res.status, 502);
+  assert.equal(net.calls.filter((c) => c.method === 'POST').length, 1);
 });
