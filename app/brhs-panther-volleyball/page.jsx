@@ -85,6 +85,18 @@ const CAROUSEL = [
 // football and wrestling.
 const ARTICLES = [
   {
+    title: 'Athletes in Focus: Quinn Levash',
+    source: 'TAPinto',
+    url: 'https://www.tapinto.net/towns/bridgewater-and-raritan-borough/columns/athletes-in-focus/articles/quinn-levash',
+    date: '2026-12-18' /* added 2026-12-21 sweep (JSON-LD datePublished 2026-12-18 7:00 ET). Profile of the sophomore with Coach Everett's comments; names the SCT semifinal vs Rutgers Prep as her best match. */,
+  },
+  {
+    title: 'Athletes in Focus: Brooke Krizan',
+    source: 'TAPinto',
+    url: 'https://www.tapinto.net/towns/bridgewater-and-raritan-borough/columns/athletes-in-focus/articles/brooke-krizan',
+    date: '2026-12-16' /* added 2026-12-21 sweep (JSON-LD datePublished 2026-12-16 7:00 ET). Profile of the junior setter with Coach Everett's comments. Missed by the 12-16..12-20 sweeps. */,
+  },
+  {
     title: "Three Bridgewater-Raritan High School Girls' Volleyball Players Received Skyland Conference All-Delaware Division Honors",
     source: 'BRRSD Athletics',
     url: 'https://www.brrsd.org/o/brrhs/article/3627921',
