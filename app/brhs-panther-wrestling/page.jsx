@@ -43,6 +43,16 @@ const PHOTOS = [
   { src: '/photos/SPORTS-wrestling-immaculata-0016.jpg', width: 2400, height: 1920 },
   { src: '/photos/SPORTS-wrestling-immaculata-0006.jpg', width: 2400, height: 1920 },
   { src: '/photos/SPORTS-wrestling-immaculata-0065.jpg', width: 2400, height: 1920 },
+  // Dec 12-13, 2026 Mike Dessino Invitational (boys team champions; inaugural girls event)
+  { src: '/photos/SPORTS-wrestling-dessino-team.jpg', width: 2400, height: 1350, size: 'wide' },
+  { src: '/photos/SPORTS-wrestling-dessino-lift.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-dessino-coach-hug.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-dessino-girls-champion.jpg', width: 1920, height: 2400 },
+  { src: '/photos/SPORTS-wrestling-dessino-crowd.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-dessino-ride.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-dessino-arm-raised.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-dessino-girls-team.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-dessino-champions.jpg', width: 2400, height: 1350, size: 'wide' },
   { src: '/photos/wrestling-throw-hero.jpg', width: 1920, height: 1080, size: 'wide' },
   { src: '/photos/i-dkcFTnj.jpg', width: 2400, height: 1920 },
   { src: '/photos/i-wBrCNrq.jpg', width: 2400, height: 1920 },
@@ -245,6 +255,7 @@ const SEASONS = [
   // point LATEST_GALLERY_URL (float "View Latest Photos" CTA) at it.
   { label: 'Dec 18 vs. Bernards', status: 'live', href: LATEST_GALLERY_URL },
   { label: 'Dec 16 vs. Immaculata', status: 'live', href: 'https://galleries.zarconephotography.com/client/20261216-brhs-wrestling-vs-immaculata' },
+  { label: 'Dec 12–13 Dessino Invitational', status: 'live', href: 'https://galleries.zarconephotography.com/client/20261212-brhs-wrestling-dessino-invitational' },
   { label: '2025–26 Matches', status: 'live', href: SEASON_GALLERY_URL },
 ];
 

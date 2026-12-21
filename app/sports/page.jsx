@@ -9,7 +9,7 @@ import styles from './page.module.css';
 
 const CATEGORIES = ['All', 'Football', 'Wrestling', 'Volleyball', 'Softball', 'Lacrosse', 'Basketball', 'Gymnastics', 'Baseball', 'Track', 'Swimming', 'More Sports'];
 
-// Curated sports portfolio (2026-10-27; +4 BRHS swimming 2026-12-03; +3 wrestling vs. Immaculata 2026-12-17; Bernards throw took slot 5 and Immaculata 0006 came out 2026-12-18): 43 picks in a fixed order, best first.
+// Curated sports portfolio (2026-10-27; +4 BRHS swimming 2026-12-03; +3 wrestling vs. Immaculata 2026-12-17; Bernards throw took slot 5 and Immaculata 0006 came out 2026-12-18; Dessino lift replaced 0007 and Dessino coach hug replaced i-Lv2PXKm 2026-12-21): 43 picks in a fixed order, best first.
 // PHOTOS is in reading order; toColumns() deals it into 3 height-balanced
 // columns so the grid reads left-to-right, best first (phones stack the
 // columns). The lightbox keeps reading order. To add or swap
@@ -31,7 +31,7 @@ const PHOTOS = [
   { src: '/photos/SPORTS-Zarcone-Photography-0048-2.jpg', width: 1600, height: 1279, sport: 'Basketball', category: 'Basketball' },
   { src: '/photos/ZP Web - 9.jpg', width: 3879, height: 3104, sport: 'Softball', category: 'Softball' },
   { src: '/photos/SPORTS-Zarcone-Photography-0136-2.jpg', width: 1600, height: 1066, sport: 'Football', category: 'Football' },
-  { src: '/photos/SPORTS-Zarcone-Photography-0007.jpg', width: 1599, height: 1280, sport: 'Wrestling', category: 'Wrestling' },
+  { src: '/photos/SPORTS-wrestling-dessino-lift.jpg', width: 2400, height: 1920, sport: 'Wrestling', category: 'Wrestling' },
   { src: '/photos/SPORTS-Zarcone-Photography-0055.jpg', width: 1279, height: 1600, sport: 'Volleyball', category: 'Volleyball' },
   { src: '/photos/ZP Web - 123.jpg', width: 2742, height: 2194, sport: 'Baseball', category: 'Baseball' },
   { src: '/photos/BRHS-boys-swimming-portrait.jpg', width: 1921, height: 2400, sport: 'BRHS Boys Swimming', category: 'Swimming' },
@@ -53,7 +53,7 @@ const PHOTOS = [
   { src: '/photos/ZP Web - 4.jpg', width: 2305, height: 2881, sport: 'Track', category: 'Track' },
   { src: '/photos/BRHS-boys-swimming-breaststroke.jpg', width: 2400, height: 1921, sport: 'BRHS Boys Swimming', category: 'Swimming' },
   { src: '/photos/SPORTS-Zarcone-Photography-0018.jpg', width: 1600, height: 1280, sport: 'Ice Hockey', category: 'More Sports' },
-  { src: '/photos/i-Lv2PXKm.jpg', width: 2400, height: 1600, sport: 'Wrestling', category: 'Wrestling' },
+  { src: '/photos/SPORTS-wrestling-dessino-coach-hug.jpg', width: 2400, height: 1920, sport: 'Wrestling', category: 'Wrestling' },
   { src: '/photos/SPORTS-Zarcone-Photography-0029.jpg', width: 1600, height: 1279, sport: 'Lacrosse', category: 'Lacrosse' },
   { src: '/photos/SPORTS-Zarcone-Photography-0003.jpg', width: 1280, height: 1600, sport: 'Basketball', category: 'Basketball' },
   { src: '/photos/ZP Web - 1.jpg', width: 1988, height: 2982, sport: 'Field Hockey', category: 'More Sports' },
