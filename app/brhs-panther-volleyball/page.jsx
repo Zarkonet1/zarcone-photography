@@ -85,6 +85,12 @@ const CAROUSEL = [
 // football and wrestling.
 const ARTICLES = [
   {
+    title: 'B-R Athletic Hall Of Fame Inductees Named',
+    source: 'TAPinto',
+    url: 'https://www.tapinto.net/towns/bridgewater-and-raritan-borough/sections/sports/articles/b-r-athletic-hall-of-fame-inductees-named',
+    date: '2026-12-22' /* added 2026-12-23 sweep (JSON-LD datePublished 2026-12-22 9:00 ET). Class of 2027 includes the 2003-2004 Girls Volleyball team; induction March 20, 2027. The article gives no sport for the individual inductees. */,
+  },
+  {
     title: 'Athletes in Focus: Quinn Levash',
     source: 'TAPinto',
     url: 'https://www.tapinto.net/towns/bridgewater-and-raritan-borough/columns/athletes-in-focus/articles/quinn-levash',
