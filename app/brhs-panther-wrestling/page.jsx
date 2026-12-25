@@ -31,6 +31,16 @@ const SEASON_GALLERY_URL = 'https://zarconephotography.smugmug.com/2025-2026-BRH
 
 // Only genuine wrestling action photos — no cross-sport placeholders.
 const PHOTOS = [
+  // Dec 23, 2026 Alumni Night vs. Ridge (W 47-27)
+  { src: '/photos/SPORTS-wrestling-ridge-lift.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-ridge-spotlight.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-ridge-arms-raised.jpg', width: 1920, height: 2400 },
+  { src: '/photos/SPORTS-wrestling-ridge-alumni.jpg', width: 2400, height: 1350, size: 'wide' },
+  { src: '/photos/SPORTS-wrestling-ridge-cradle.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-ridge-leg-ride.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-ridge-jv-throw.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-ridge-girls.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-ridge-runout.jpg', width: 1920, height: 2400 },
   // Dec 18, 2026 vs. Bernards
   { src: '/photos/SPORTS-wrestling-bernards-0024.jpg', width: 2400, height: 1920 },
   { src: '/photos/SPORTS-wrestling-bernards-0067.jpg', width: 2400, height: 1920 },
