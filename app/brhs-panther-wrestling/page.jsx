@@ -251,11 +251,12 @@ const FEATURED_WRESTLER = {
 // as a live pill, then a pending pill until 2026-27 Pic-Time galleries post.
 // When the Media Day gallery (Dec 8-9) is up, add it here as
 // { label: '2026-27 Media Day', status: 'live', href: '<Pic-Time URL>' }.
-const LATEST_GALLERY_URL = 'https://galleries.zarconephotography.com/client/20261218-brhs-wrestling-v-bernards';
+const LATEST_GALLERY_URL = 'https://galleries.zarconephotography.com/client/20261223-brhs-wrestling-alumni-night-vs-ridge';
 const SEASONS = [
   // Newest first. Add each new 2026-27 Pic-Time gallery above this line and
   // point LATEST_GALLERY_URL (float "View Latest Photos" CTA) at it.
-  { label: 'Dec 18 vs. Bernards', status: 'live', href: LATEST_GALLERY_URL },
+  { label: 'Dec 23 vs. Ridge · Alumni Night', status: 'live', href: LATEST_GALLERY_URL },
+  { label: 'Dec 18 vs. Bernards', status: 'live', href: 'https://galleries.zarconephotography.com/client/20261218-brhs-wrestling-v-bernards' },
   { label: 'Dec 16 vs. Immaculata', status: 'live', href: 'https://galleries.zarconephotography.com/client/20261216-brhs-wrestling-vs-immaculata' },
   { label: 'Dec 12–13 Dessino Invitational', status: 'live', href: 'https://galleries.zarconephotography.com/client/20261212-brhs-wrestling-dessino-invitational' },
   { label: '2025–26 Matches', status: 'live', href: SEASON_GALLERY_URL },
