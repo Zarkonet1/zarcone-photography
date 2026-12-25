@@ -134,23 +134,61 @@ const DIVISION_GAMES_PLAYED = DIVISION_STANDINGS_2026.some((t) => t.confWins + t
 // full list of what was searched). This section is wired to sort/badge
 // automatically the moment real 2026 coverage is added — see lib/articles.js.
 const ARTICLES = [
+  // 2026-12-25 sweep: MaxPreps' team news page listed recaps earlier sweeps had missed; the ones below are back-filled. `date` is the byline
+  // date, not the game date.
+  {
+    title: 'Football Recap: Tough Loss for Mahwah (vs. Pascack Valley)',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/05xQ6JY__EONMicE900HAw/football-recap-tough-loss-for-mahwah.htm',
+    date: '2026-11-02' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Oct 29, L 8-35 vs Pascack Valley. Opponent added to the title: MaxPreps used the same headline for two games. */,
+  },
+  {
+    title: 'Football Recap: Tough Loss for Mahwah (at Westwood)',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/UkkbHbGXDEmgXUXs8ReW5A/football-recap-tough-loss-for-mahwah.htm',
+    date: '2026-10-23' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Oct 23, L 23-44 at Westwood. Opponent added to the title, as above. */,
+  },
+  {
+    title: 'Football Recap: Mahwah Struggles Against Fair Lawn + How To Watch',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/okCnPR6VdEuhT-SUEvBMJA/football-recap-mahwah-struggles-against-fair-lawn--how-to-watch.htm',
+    date: '2026-10-21' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Oct 16, L 0-14 at Fair Lawn. */,
+  },
+  {
+    title: 'Football Recap: Mahwah Comes Up Short Against Lakeland Regional + How To Watch',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/w2HOMKNbs0GjUF3EbjDjQg/football-recap-mahwah-comes-up-short-against-lakeland-regional--how-to-watch.htm',
+    date: '2026-09-19' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Sep 18, L 14-20 vs Lakeland Regional. NOT added: the Oct 5 New Milford recap (gkF8_GdGX0637Qniq4ynlA), which reports a tie; the page has W 28-21 per NJRB and MaxPreps. */,
+  },
+  {
+    title: 'Football Recap: Mahwah Comes Up Just Short Against Dumont',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/gu1a7253F0G78cWk24soWg/football-recap-mahwah-comes-up-just-short-against-dumont.htm',
+    date: '2026-09-11' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Sep 10, L 21-22 at Dumont. */,
+  },
+  {
+    title: 'Football Recap: Mahwah Picks Up Third Consecutive Victory + How To Watch',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/ZRjToXmOqUS6w9S9ZgyfBQ/football-recap-mahwah-picks-up-third-consecutive-victory--how-to-watch.htm',
+    date: '2026-09-03' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Sep 3, W 28-12 vs Pequannock. */,
+  },
   {
     title: 'Football Recap: Mahwah Comes Up Short Against Hanover Park + How To Watch',
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/9-SvgdJQckW8z-s40rJDNA/football-recap-mahwah-comes-up-short-against-hanover-park--how-to-watch.htm',
-    date: '2026-10-09' /* added 2026-10-11 sweep. MaxPreps auto-generated recap (infoSentience), published Oct 11 (MaxPreps listing). Oct 9, Mahwah 3, Hanover Park 7 — non-league. */,
+    date: '2026-10-11' /* date corrected 2026-12-25 from the game date to the byline date. Added 2026-10-11 sweep. MaxPreps auto-generated recap (infoSentience), published Oct 11 (MaxPreps listing). Oct 9, Mahwah 3, Hanover Park 7 — non-league. */,
   },
   {
-    title: 'Football Recap: Mahwah Sets Scoring Season-High Against Ramsey',
+    title: 'Football Recap: Mahwah Erupts for a Season-High in Win Against Ramsey + How To Watch',
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/76yTpIn4NE6244ok0A4Tfg/football-recap-mahwah-sets-scoring-season-high-against-ramsey--how-to-watch.htm',
-    date: '2026-10-02' /* added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Oct 2, Mahwah 31, Ramsey 28 — Mahwah first league win (originally titled "Mahwah Claims First League Win"). Source of the 10-06 score correction. */,
+    date: '2026-10-06' /* title and date corrected 2026-12-25 to MaxPreps' current headline and byline. added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Oct 2, Mahwah 31, Ramsey 28 — Mahwah first league win (originally titled "Mahwah Claims First League Win"). Source of the 10-06 score correction. */,
   },
   {
-    title: 'Football Recap: Ramsey Falls To Mahwah',
+    title: 'Football Recap: Jonathan Davis Does It Again Near the Goal Line + How To Watch',
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/lQt-MjZz30mL5JYhGYPu7w/football-recap-ramsey-falls-to-mahwah--how-to-watch.htm',
-    date: '2026-10-02' /* added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Ramsey-side MaxPreps recap of the Oct 2 game (headline only verified; body not fetched — check whether its score matches the corrected 31-28, see lib/mahwahFootballSchedule.js). */,
+    date: '2026-10-06' /* title and date corrected 2026-12-25 to MaxPreps' current headline and byline. added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Ramsey-side MaxPreps recap of the Oct 2 game (headline only verified; body not fetched — check whether its score matches the corrected 31-28, see lib/mahwahFootballSchedule.js). */,
   },
   {
     title: 'Mahwah Beats Westwood To Win Its Second Consecutive North 1, Group 2 Football Championship',

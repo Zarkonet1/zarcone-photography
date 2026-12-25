@@ -84,6 +84,50 @@ const CAROUSEL = [
 // guessed silently. Same sortArticlesByDate/isRecentArticle pattern as
 // football and wrestling.
 const ARTICLES = [
+  // 2026-12-25 sweep: MaxPreps' team news page listed recaps earlier sweeps had missed; the ones below are back-filled. `date` is the byline
+  // date, not the game date.
+  {
+    title: 'Volleyball Recap: Bridgewater-Raritan Falls Short of Fair Lawn in the Playoffs',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/lvZD3nU8VEKUJkRkrKPj-A/volleyball-recap-bridgewater-raritan-falls-short-of-fair-lawn-in-the-playoffs.htm',
+    date: '2026-11-04' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Nov 3 state tournament first round, L 2-3 at Fair Lawn; the last match of the season. */,
+  },
+  {
+    title: 'Volleyball Recap: Bridgewater-Raritan Makes It Two in a Row With a Win Over Hillsborough',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/iEPl2pXt2EiOLQE-t28b7A/volleyball-recap-bridgewater-raritan-makes-it-two-in-a-row-with-a-win-over-hillsborough.htm',
+    date: '2026-10-23' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Oct 17 county tournament quarterfinal, W 3-1 over Hillsborough. */,
+  },
+  {
+    title: 'Volleyball Recap: Roxbury Edges Past Bridgewater-Raritan',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/VSmLv-7MQkCRpEaFjMMNtA/volleyball-recap-roxbury-edges-past-bridgewater-raritan.htm',
+    date: '2026-09-20' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Sep 17, L 1-2 vs Roxbury. */,
+  },
+  {
+    title: 'Volleyball Recap: Bridgewater-Raritan Pushes Rutgers Prep to the Limit',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/sNtWhMBRsk2PEJ6Dt4J2-g/volleyball-recap-bridgewater-raritan-pushes-rutgers-prep-to-the-limit.htm',
+    date: '2026-09-12' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Sep 10, L 1-2 at Rutgers Prep. */,
+  },
+  {
+    title: 'Volleyball Recap: Bridgewater-Raritan Falls Short Against Ranked Old Bridge',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/BVzMOY3glkeu4tY2kua3cA/volleyball-recap-bridgewater-raritan-falls-short-against-ranked-old-bridge.htm',
+    date: '2026-09-09' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Sep 5, L 0-3 vs Old Bridge. */,
+  },
+  {
+    title: 'Volleyball Recap: Bridgewater-Raritan Now 19-3 Over Last 22 Games',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/ZvXjeywdKEWRq71UtVY2aQ/volleyball-recap-bridgewater-raritan-now-19-3-over-last-22-games.htm',
+    date: '2026-09-09' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Sep 5, W 3-0 vs Jefferson Township. NOT added: the Sep 8 Mount St. Mary recap (7fSuO3fNDkC9BrVRixjqtg), whose headline says BR got payback in a match BR lost 0-2. */,
+  },
+  {
+    title: 'Volleyball Recap: Bridgewater-Raritan Finds Home Court Redemption Against North Hunterdon',
+    source: 'MaxPreps',
+    url: 'https://www.maxpreps.com/news/j2nKDdAhbEqW-3iHZcLwNA/volleyball-recap-bridgewater-raritan-finds-home-court-redemption-against-north-hunterdon.htm',
+    date: '2026-09-04' /* added 2026-12-25 back-fill. MaxPreps auto-generated recap. Sep 3, W 2-0 vs North Hunterdon. */,
+  },
   {
     title: 'B-R Athletic Hall Of Fame Inductees Named',
     source: 'TAPinto',
@@ -148,49 +192,49 @@ const ARTICLES = [
     title: "Volleyball Recap: Bridgewater-Raritan's Three-Game Winning Streak Comes To An End",
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/yk1QpFXAJUCOUGQyM3F2sg/volleyball-recap-bridgewater-raritans-three-game-winning-streak-comes-to-an-end.htm',
-    date: '2026-10-06' /* added 2026-10-11 sweep. MaxPreps auto-generated recap (infoSentience), published Oct 8 (MaxPreps listing). Oct 6, 0-2 loss at Hunterdon Central. */,
+    date: '2026-10-08' /* date corrected 2026-12-25 from the match date to the byline date. added 2026-10-11 sweep. MaxPreps auto-generated recap (infoSentience), published Oct 8 (MaxPreps listing). Oct 6, 0-2 loss at Hunterdon Central. */,
   },
   {
     title: 'Volleyball Recap: Bridgewater-Raritan Finds Home Court Redemption Against Colonia',
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/SvCfetFwPkumzHYFicRoVA/volleyball-recap-bridgewater-raritan-finds-home-court-redemption-against-colonia.htm',
-    date: '2026-10-07' /* added 2026-10-11 sweep. MaxPreps auto-generated recap (infoSentience), published Oct 8 (MaxPreps listing). Oct 7, 2-0 win over Colonia. */,
+    date: '2026-10-08' /* date corrected 2026-12-25 from the match date to the byline date. added 2026-10-11 sweep. MaxPreps auto-generated recap (infoSentience), published Oct 8 (MaxPreps listing). Oct 7, 2-0 win over Colonia. */,
   },
   {
     title: 'Volleyball Recap: Bridgewater-Raritan Rolls To Its Third Straight Win',
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/Xu7Zgr1peEyj390_D4n4_g/volleyball-recap-bridgewater-raritan-rolls-to-its-third-straight-win.htm',
-    date: '2026-10-02' /* added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Oct 2, 2-0 over Hopewell Valley Central, BR 7-8. */,
+    date: '2026-10-03' /* date corrected 2026-12-25 from the match date to the byline date. added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Oct 2, 2-0 over Hopewell Valley Central, BR 7-8. */,
   },
   {
     title: 'Volleyball Recap: Sparta Falls To Bridgewater-Raritan',
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/CyxSN89PJ0-Aloq4eYXK1A/volleyball-recap-sparta-falls-to-bridgewater-raritan.htm',
-    date: '2026-10-01' /* added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Oct 1, 2-0 over Sparta. (A second MaxPreps recap of the same match: Bridgewater-Raritan Now 3-2 Since Losing 4 Straight, https://www.maxpreps.com/news/bDw9S7c0GUWwk00eLBEG9g/.) */,
+    date: '2026-10-03' /* date corrected 2026-12-25 from the match date to the byline date. added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Oct 1, 2-0 over Sparta. (A second MaxPreps recap of the same match: Bridgewater-Raritan Now 3-2 Since Losing 4 Straight, https://www.maxpreps.com/news/bDw9S7c0GUWwk00eLBEG9g/.) */,
   },
   {
     title: 'Volleyball Recap: Bridgewater-Raritan Gets Past Governor Livingston',
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/QIMd9bkW-kmKJLIxdnNJsg/volleyball-recap-bridgewater-raritan-gets-past-governor-livingston.htm',
-    date: '2026-09-30' /* added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Sep 30, 3-1 over Governor Livingston, BR 5-8. */,
+    date: '2026-10-02' /* date corrected 2026-12-25 from the match date to the byline date. added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Sep 30, 3-1 over Governor Livingston, BR 5-8. */,
   },
   {
     title: 'Volleyball Recap: Rutgers Prep Edges Past Bridgewater-Raritan',
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/HEqNrE1lq0qJIvwqZiTNJA/volleyball-recap-rutgers-prep-edges-past-bridgewater-raritan.htm',
-    date: '2026-09-29' /* added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Sep 29, 1-2 loss to Rutgers Prep. */,
+    date: '2026-10-02' /* date corrected 2026-12-25 from the match date to the byline date. added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Sep 29, 1-2 loss to Rutgers Prep. */,
   },
   {
     title: 'Volleyball Recap: Bridgewater-Raritan Falls To North Hunterdon',
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/YsoQvMMy7EWmF5D-ZVO-Vw/volleyball-recap-bridgewater-raritan-falls-to-north-hunterdon.htm',
-    date: '2026-09-22' /* added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Sep 22, 0-2 loss to North Hunterdon. */,
+    date: '2026-09-24' /* date corrected 2026-12-25 from the match date to the byline date. added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Sep 22, 0-2 loss to North Hunterdon. */,
   },
   {
     title: 'Volleyball Recap: Bridgewater-Raritan Picks Up Their First Blemish In League Play',
     source: 'MaxPreps',
     url: 'https://www.maxpreps.com/news/sjj2lHEdLkC9H_SFoiokng/volleyball-recap-bridgewater-raritan-picks-up-their-first-blemish-in-league-play.htm',
-    date: '2026-09-15' /* added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Sep 15, 0-2 loss to Hunterdon Central. */,
+    date: '2026-09-18' /* date corrected 2026-12-25 from the match date to the byline date. added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Sep 15, 0-2 loss to Hunterdon Central. */,
   },
   {
     title: "Bridgewater-Raritan High School Girls' Volleyball Team Swept Past North Hunterdon Regional High School",
