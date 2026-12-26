@@ -84,6 +84,25 @@ const CAROUSEL = [
 // guessed silently. Same sortArticlesByDate/isRecentArticle pattern as
 // football and wrestling.
 const ARTICLES = [
+  // 2026-12-26 sweep: TAPinto match stories earlier sweeps had missed. Dates are TAPinto's own datePublished.
+  {
+    title: 'Girls Volleyball: Fair Lawn Holds off Bridgewater-Raritan, 3-2, in Epic State Tournament Opener',
+    source: 'TAPinto',
+    url: 'https://www.tapinto.net/towns/bridgewater-and-raritan-borough/sections/sports/articles/girls-volleyball-fair-lawn-holds-off-bridgewater-raritan-3-2-in-epic-state-tournament-opener',
+    date: '2026-11-05' /* added 2026-12-26 back-fill. James Olivola. Nov 3 state tournament loss; first written game story found for it. */,
+  },
+  {
+    title: 'Girls Volleyball: Mount Saint Mary Wins First Ever Somerset County Tournament Title, 3-0, Over Bridgewater-Raritan',
+    source: 'TAPinto',
+    url: 'https://www.tapinto.net/towns/bridgewater-and-raritan-borough/sections/sports/articles/girls-volleyball-mount-saint-mary-wins-first-ever-somerset-county-tournament-title-3-0-over-bridgewater-raritan',
+    date: '2026-10-24' /* added 2026-12-26 back-fill. James Olivola. Oct 22 county final. */,
+  },
+  {
+    title: 'Girls Volleyball: Bridgewater-Raritan Needs Five Sets to Eliminate Rutgers Prep in SCT Semis',
+    source: 'TAPinto',
+    url: 'https://www.tapinto.net/towns/bridgewater-and-raritan-borough/sections/sports/articles/girls-volleyball-bridgewater-raritan-needs-five-sets-to-eliminate-rutgers-prep-in-sct-semis',
+    date: '2026-10-21' /* added 2026-12-26 back-fill. Staff recap. Oct 20 county semifinal, 20-25, 25-21, 29-27, 22-25, 15-7. */,
+  },
   // 2026-12-25 sweep: MaxPreps' team news page listed recaps earlier sweeps had missed; the ones below are back-filled. `date` is the byline
   // date, not the game date.
   {
@@ -237,10 +256,10 @@ const ARTICLES = [
     date: '2026-09-18' /* date corrected 2026-12-25 from the match date to the byline date. added 2026-10-06 coverage-gap audit (Tom: hubs must show every article). MaxPreps auto-generated recap (infoSentience, based on MaxPreps data). Sep 15, 0-2 loss to Hunterdon Central. */,
   },
   {
-    title: "Bridgewater-Raritan High School Girls' Volleyball Team Swept Past North Hunterdon Regional High School",
-    source: 'BRRSD Athletics',
-    url: 'https://cr.brrsd.org/o/brrhs/article/3115928',
-    date: '2026-09-07' /* added 2026-09-08 sweep — BRRSD's own recap of the already-reflected Sept 3, 2026 North Hunterdon win (2-0, 25-19/25-16 — matches SCHEDULE_2026 exactly). Independently corroborates Camille Hilton's "490 digs last season as a sophomore" figure, which the 2026-09-06 sweep's spot-check found real but couldn't fully verify (JS-rendered TAPinto body text wasn't retrievable that session) — now confirmed via this separate BRRSD source. Also names assistant coaches Maria Cruz and Kristin Bonczek (not currently on the page's coaching staff listing) and gives Josh Everett's full coaching lineage (2005 BRHS boys' state title as a player, 2015 as a boys' assistant under Corey Romanak) — additive detail, not added elsewhere on the page this run since it reads as content expansion rather than a correction. */
+    title: 'Girls Volleyball: Bridgewater-Raritan Showcases Strong Potential, 2-0, Against North Hunterdon',
+    source: 'TAPinto',
+    url: 'https://www.tapinto.net/towns/bridgewater-and-raritan-borough/sections/sports/articles/girls-volleyball-bridgewater-raritan-showcases-strong-potential-2-0-against-north-hunterdon',
+    date: '2026-09-04' /* RELINKED 2026-12-26: BRRSD took its copy down (article 3115928 is a 404 on www and cr); same match, James Olivola, live on TAPinto. */ /* added 2026-09-08 sweep — BRRSD's own recap of the already-reflected Sept 3, 2026 North Hunterdon win (2-0, 25-19/25-16 — matches SCHEDULE_2026 exactly). Independently corroborates Camille Hilton's "490 digs last season as a sophomore" figure, which the 2026-09-06 sweep's spot-check found real but couldn't fully verify (JS-rendered TAPinto body text wasn't retrievable that session) — now confirmed via this separate BRRSD source. Also names assistant coaches Maria Cruz and Kristin Bonczek (not currently on the page's coaching staff listing) and gives Josh Everett's full coaching lineage (2005 BRHS boys' state title as a player, 2015 as a boys' assistant under Corey Romanak) — additive detail, not added elsewhere on the page this run since it reads as content expansion rather than a correction. */
   },
   {
     title: 'Girls Volleyball: Bridgewater-Raritan Wins Somerset County Tournament, 3-0, Over Mount Saint Mary',
