@@ -485,21 +485,24 @@ const MEDIA_TILES_VOLLEYBALL = [
 // in the county semifinal alone) — so 2026 is about who takes over those
 // touches, not just who returns. Stats below are each player's 2025
 // varsity season.
+// 2026-12-27 sweep (spot-check): the 2026 numbers here, in FEATURED_PLAYER and in the caption below the cards were frozen at 17 matches.
+// Now final (27 matches) per NJRB's team page: Hilton 574 D / 91 A / 50 aces, Silvar 243 K / 41 aces, Krizan 555 A / 198 D,
+// Borodkin 183 K / 90 B. They match TEAM_LEADERS_2026.
 const PLAYMAKERS_2026 = [
   {
     name: 'Camille Hilton',
     detail: 'Jr. · Libero/DS',
-    bio: 'The most proven returning player on the roster. As a sophomore, Hilton was First Team All-Skyland Delaware — 490 digs, 58 aces, 63 assists, and a 5.83 digs/set average. She’s been exactly that anchor in 2026: a team-high 272 digs through 17 matches, plus 47 assists and 22 aces. She closed her junior season the same way, named First Team All-Delaware Division by the Skyland Conference in 2026 (BRRSD, Nov 25).',
+    bio: 'The most proven returning player on the roster. As a sophomore, Hilton was First Team All-Skyland Delaware — 490 digs, 58 aces, 63 assists, and a 5.83 digs/set average. She’s been exactly that anchor in 2026: a team-high 574 digs across 27 matches, plus 91 assists and a team-high 50 aces. She closed her junior season the same way, named First Team All-Delaware Division by the Skyland Conference in 2026 (BRRSD, Nov 25).',
   },
   {
     name: 'Margarita Silvar',
     detail: 'Sr.',
-    bio: 'Already a contributor as a junior — four kills, a block, and eight digs in an early win over Hillsborough, six kills against Phillipsburg, at least 81 digs on the season — and described by Coach Josh Everett as the team’s "most underrated player." As a senior captain in 2026 she’s become the primary attacker: a team-high 115 kills and 27 aces through 17 matches.',
+    bio: 'Already a contributor as a junior — four kills, a block, and eight digs in an early win over Hillsborough, six kills against Phillipsburg, at least 81 digs on the season — and described by Coach Josh Everett as the team’s "most underrated player." As a senior captain in 2026 she’s become the primary attacker: a team-high 243 kills across 27 matches, plus 41 aces.',
   },
   {
     name: 'Brooke Krizan',
     detail: 'Jr. · Setter',
-    bio: 'Krizan already showed she can run the varsity offense: 46 assists, 15 digs, and 3 aces in a 3-1 win over Bloomfield last October — among New Jersey’s notable single-match assist totals — on the way to 97 varsity assists as a sophomore behind senior starter Ella Sorenson. With BR’s starting setter graduated, she took over the offense full-time in 2026: 318 assists and 110 digs through 17 matches.',
+    bio: 'Krizan already showed she can run the varsity offense: 46 assists, 15 digs, and 3 aces in a 3-1 win over Bloomfield last October — among New Jersey’s notable single-match assist totals — on the way to 97 varsity assists as a sophomore behind senior starter Ella Sorenson. With BR’s starting setter graduated, she took over the offense full-time in 2026: 555 assists and 198 digs across 27 matches.',
   },
 ];
 
@@ -519,7 +522,7 @@ const FEATURED_PLAYER = {
   number: 5,
   name: 'Camille Hilton',
   detail: 'Junior · Libero',
-  bio: 'The most proven returning player on the roster. As a sophomore, Hilton was First Team All-Skyland Delaware — 490 digs, 58 aces, 63 assists, and a 5.83 digs/set average. In 2026 she’s anchored BR’s serve-receive again: a team-high 272 digs through 17 matches (37 in the Sep 30 win over Governor Livingston), plus 47 assists and 22 aces. She closed her junior season the same way, named First Team All-Delaware Division by the Skyland Conference in 2026 (BRRSD, Nov 25).',
+  bio: 'The most proven returning player on the roster. As a sophomore, Hilton was First Team All-Skyland Delaware — 490 digs, 58 aces, 63 assists, and a 5.83 digs/set average. In 2026 she’s anchored BR’s serve-receive again: a team-high 574 digs across 27 matches (37 in the Sep 30 win over Governor Livingston), plus 91 assists and a team-high 50 aces. She closed her junior season the same way, named First Team All-Delaware Division by the Skyland Conference in 2026 (BRRSD, Nov 25).',
 };
 
 // Coaching staff — per Bridgewater-Raritan Athletics' own staff contact
@@ -1137,7 +1140,7 @@ export default function BRHSPantherVolleyballPage() {
           ))}
         </div>
         <p className={styles.sampleCaption}>
-          BR's two leading kill producers from 2025 — Grace Marvuglio and Sydney Bishop, who combined for 30 kills in the county semifinal alone — both graduated. Reese Albano (72 digs in 2025) and the rest of the returning group inherit that gap; through 17 matches, Margarita Silvar (115 kills) and Viktoria Borodkin (93 kills, team-high 44.5 blocks) have filled most of that gap, per NJ Record Book.
+          BR's two leading kill producers from 2025 — Grace Marvuglio and Sydney Bishop, who combined for 30 kills in the county semifinal alone — both graduated. Reese Albano (72 digs in 2025) and the rest of the returning group inherit that gap; across 27 matches, Margarita Silvar (243 kills) and Viktoria Borodkin (183 kills, team-high 90 blocks) have filled most of that gap, per NJ Record Book.
         </p>
       </section>
 
