@@ -8,7 +8,7 @@ import { SCHEDULE_2026 as FOOTBALL_SCHEDULE } from '@/lib/footballSchedule';
 import { FULL_SCHEDULE_2026_27 as WRESTLING_SCHEDULE } from '@/lib/wrestlingSchedule';
 import { SCHEDULE_2026 as VOLLEYBALL_SCHEDULE } from '@/lib/volleyballSchedule';
 import { SCHEDULE_2026_27 as GIRLS_BASKETBALL_SCHEDULE, countedGames as girlsBasketballCounted } from '@/lib/girlsBasketballSchedule';
-import { getNextMatch } from '@/lib/teamSchedule';
+import { getNextMatch, getNextGame } from '@/lib/teamSchedule';
 import styles from './AnnouncementBar.module.css';
 
 // Zarcone Photography Main banner — the sitewide default (mini sessions,
@@ -74,7 +74,7 @@ function getTeamBannerItems(config) {
   if (nextDate) {
     const seasonUnderway = config.schedule.some((g) => g.result);
     items.push({
-      title: (seasonUnderway ? config.nextLabel : 'Season Opener') + (config.schedule.some((g) => g.tentative) ? ' (Tentative)' : ''),
+      title: (seasonUnderway ? config.nextLabel : 'Season Opener') + (getNextGame(config.schedule)?.tentative ? ' (Tentative)' : ''),
       date: nextDate,
       href: config.scheduleHref,
     });

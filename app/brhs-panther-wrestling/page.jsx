@@ -164,7 +164,7 @@ const DASHBOARD_NEXT_GAME = getNextGame(FULL_SCHEDULE_2026_27);
 const COMPACT_SCHEDULE_GAMES = (() => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  return FULL_SCHEDULE_2026_27.filter((g) => g.result || resolveScheduleDate(g.date) >= today);
+  return FULL_SCHEDULE_2026_27.filter((g) => g.result || (!g.completed && resolveScheduleDate(g.date) >= today));
 })();
 const DASHBOARD_LAST_PLAYED = getLastPlayedGame(DUAL_SCHEDULE_2026_27);
 const NEXT_WRESTLING_EVENT = EVENTS.find((e) => e.team === 'wrestling' && e.status === 'upcoming') || null;
