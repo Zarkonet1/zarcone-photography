@@ -417,6 +417,7 @@ export default function BRHSPantherWrestlingPage() {
         team="Wrestling"
         source="BRHS Panther Wrestling — Gallery Alert Toast"
         dismissKey="gr-alert-dismissed-wrestling"
+        avoidId="sponsors"
         colors={{
           accent: 'var(--bp-navy)',
           accentDark: 'var(--bp-navy-deep)',

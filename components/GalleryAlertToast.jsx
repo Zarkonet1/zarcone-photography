@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import GalleryAlertSignup from './GalleryAlertSignup';
 import styles from './GalleryAlertToast.module.css';
 
@@ -13,9 +13,28 @@ import styles from './GalleryAlertToast.module.css';
  * interstitial fights the site's non-interruptive, sales-psychology-tuned
  * design. This slides in, can be dismissed, and won't re-show for the rest
  * of the browser session once closed or submitted.
+ *
+ * avoidId (optional, 2026-12-28): id of a section the card must not cover.
+ * While any of that section is on screen the card is hidden, then it comes
+ * back. Wrestling passes 'sponsors' so the card never sits on a paid sponsor.
  */
-export default function GalleryAlertToast({ team, source, colors, dismissKey }) {
+export default function GalleryAlertToast({ team, source, colors, dismissKey, avoidId }) {
   const [visible, setVisible] = useState(false);
+  const [held, setHeld] = useState(false);
+  const wrapRef = useRef(null);
+
+  useEffect(() => {
+    if (!avoidId || typeof IntersectionObserver === 'undefined') return;
+    const el = document.getElementById(avoidId);
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      // Never pull the card away from someone who is typing in it.
+      const inUse = wrapRef.current && wrapRef.current.contains(document.activeElement);
+      setHeld(entry.isIntersecting && !inUse);
+    }, { rootMargin: '-108px 0px 0px 0px' }); // 108px = fixed nav + Upcoming bar
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [avoidId]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -83,7 +102,7 @@ export default function GalleryAlertToast({ team, source, colors, dismissKey }) 
   if (!visible) return null;
 
   return (
-    <div className={styles.toastWrap}>
+    <div ref={wrapRef} className={styles.toastWrap} style={held ? { display: 'none' } : undefined}>
       <button className={styles.close} onClick={handleClose} aria-label="Dismiss">×</button>
       <GalleryAlertSignup team={team} source={source} colors={colors} compact onSuccess={handleSuccess} />
     </div>
