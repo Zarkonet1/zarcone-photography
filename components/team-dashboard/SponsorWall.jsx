@@ -41,12 +41,15 @@ function SponsorLink({ sponsor, type, href, className, children }) {
   );
 }
 
+// Up to this many sponsors get the wide card; beyond it the wall becomes a grid.
+const MAX_WIDE_CARDS = 3;
+
 const telHref = (phone) => `tel:+1${phone.replace(/\D/g, '')}`;
 
 function Logo({ sponsor, sizes }) {
-  const { src, width, height, alt, bg } = sponsor.logo;
+  const { src, width, height, alt, bg, fill } = sponsor.logo;
   return (
-    <div className={styles.logo} style={{ background: bg }}>
+    <div className={`${styles.logo} ${fill ? styles.logoFill : ''}`} style={{ background: bg }}>
       <Image src={src} alt={alt} width={width} height={height} sizes={sizes} />
     </div>
   );
@@ -55,7 +58,7 @@ function Logo({ sponsor, sizes }) {
 function FeatureCard({ sponsor: s }) {
   return (
     <article className={styles.feature}>
-      <Logo sponsor={s} sizes="208px" />
+      <Logo sponsor={s} sizes="(max-width: 640px) 260px, 300px" />
       <div className={styles.featureMain}>
         <h3 className={styles.featureName}>{s.name}</h3>
         <p className={styles.featureLine}>{s.line}</p>
@@ -70,6 +73,7 @@ function FeatureCard({ sponsor: s }) {
           </SponsorLink>
         )}
         {s.phone && <SponsorLink sponsor={s} type="phone" href={telHref(s.phone)} className={styles.link}>{s.phone}</SponsorLink>}
+        {s.officePhone && <SponsorLink sponsor={s} type="office_phone" href={telHref(s.officePhone)} className={styles.link}>{s.officePhone} (office)</SponsorLink>}
         {s.email && <SponsorLink sponsor={s} type="email" href={`mailto:${s.email}`} className={styles.link}>{s.email}</SponsorLink>}
         {(s.instagram || s.facebook) && (
           <div className={styles.social}>
@@ -92,6 +96,7 @@ function GridCard({ sponsor: s }) {
         <div className={styles.cardLinks}>
           <SponsorLink sponsor={s} type="website" href={s.website.url} className={styles.link}>{s.website.label} →</SponsorLink>
           {s.phone && <SponsorLink sponsor={s} type="phone" href={telHref(s.phone)} className={styles.link}>{s.phone}</SponsorLink>}
+          {s.officePhone && <SponsorLink sponsor={s} type="office_phone" href={telHref(s.officePhone)} className={styles.link}>{s.officePhone} (office)</SponsorLink>}
         </div>
       </div>
     </article>
@@ -110,8 +115,12 @@ export default function SponsorWall({
     <div id="sponsors" role="region" aria-labelledby="sponsors-heading" className={styles.wrap}>
       <h2 id="sponsors-heading" className={styles.heading}>{heading}</h2>
       {intro && <p className={styles.intro}>{intro}</p>}
-      {sponsors.length === 1 && <FeatureCard sponsor={sponsors[0]} />}
-      {sponsors.length > 1 && (
+      {sponsors.length > 0 && sponsors.length <= MAX_WIDE_CARDS && (
+        <div className={styles.stack}>
+          {sponsors.map((s) => <FeatureCard key={s.id} sponsor={s} />)}
+        </div>
+      )}
+      {sponsors.length > MAX_WIDE_CARDS && (
         <div className={styles.grid}>
           {sponsors.map((s) => <GridCard key={s.id} sponsor={s} />)}
         </div>

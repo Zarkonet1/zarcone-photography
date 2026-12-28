@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { WRESTLING_SPONSORS, WRESTLING_FAMILY_SUPPORTERS } from '../lib/sponsors.js';
 
-const FIELDS = new Set(['id', 'name', 'line', 'logo', 'website', 'address', 'phone', 'email', 'instagram', 'facebook']);
+const FIELDS = new Set(['id', 'name', 'line', 'logo', 'website', 'address', 'phone', 'officePhone', 'email', 'instagram', 'facebook']);
 const PLACEHOLDER = /\[|\]|TBD|lorem/i;
 const host = (url) => {
   const u = new URL(url);
@@ -46,6 +46,7 @@ test('sponsor links and contact details are well formed', () => {
     if (s.instagram) assert.equal(host(s.instagram), 'instagram.com');
     if (s.facebook) assert.equal(host(s.facebook), 'facebook.com');
     if (s.phone) assert.match(s.phone, /^\d{3}-\d{3}-\d{4}$/);
+    if (s.officePhone) assert.match(s.officePhone, /^\d{3}-\d{3}-\d{4}$/);
     if (s.email) assert.match(s.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
     if (s.address) {
       assert.ok(s.address.lines.length > 0);

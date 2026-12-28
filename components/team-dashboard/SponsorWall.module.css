@@ -37,15 +37,20 @@
 }
 .logo img { object-fit: contain; }
 
-/* ── One sponsor: wide feature card ── */
+/* ── Up to three sponsors: wide cards, all the same size ── */
+.stack { display: grid; gap: 16px; }
+@media (min-width: 641px) { .stack { grid-auto-rows: 1fr; } }
 .feature {
   display: grid;
+  min-height: 302px;
   grid-template-columns: 300px minmax(0, 1fr) 320px;
   border: 1px solid var(--br-hairline, rgba(255,255,255,0.14));
   background: rgba(255,255,255,0.03);
 }
 .feature .logo { padding: 32px; }
 .feature .logo img { width: 208px; height: 208px; }
+.feature .logoFill { padding: 0; }
+.feature .logoFill img { width: 100%; height: auto; aspect-ratio: 1; }
 .featureMain {
   display: flex;
   flex-direction: column;
@@ -98,14 +103,17 @@
 
 @media (max-width: 1100px) {
   .feature { grid-template-columns: 260px minmax(0, 1fr); }
+  .feature { min-height: 390px; }
   .feature .logo { grid-row: 1 / span 2; }
   .featureMain { padding: 32px 32px 16px; }
   .contact { padding: 0 32px 28px; border-left: none; }
 }
 @media (max-width: 640px) {
-  .feature { grid-template-columns: minmax(0, 1fr); }
-  .feature .logo { grid-row: auto; padding: 24px; }
-  .feature .logo img { width: 176px; height: 176px; }
+  .feature { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .feature .logo { grid-row: auto; height: 260px; padding: 24px; }
+  .feature .logo img { width: 200px; height: 200px; }
+  .feature .logoFill { padding: 0; }
+  .feature .logoFill img { width: 260px; height: 260px; }
   .heading { font-size: 26px; }
   .featureName { font-size: 25px; }
   .featureLine { margin: 8px 0 18px; font-size: 17px; }
@@ -115,7 +123,7 @@
   .link { font-size: 16px; padding: 11px 0; }
 }
 
-/* ── Two or more sponsors: equal cards ── */
+/* ── Four or more sponsors: grid of equal cards ── */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
