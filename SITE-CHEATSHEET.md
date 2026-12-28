@@ -356,3 +356,19 @@ Independent ZP media hub — never call it "official" or a "partnership" on the 
 2. Add the same slug to `PORTRAIT_SLUGS` in `lib/wrestlingRoster.js`: `new Set(['trent-levash', 'eli-barnwell'])`.
 3. That wrestler's name on the roster becomes underlined and opens the portrait. The intro line switches to "tap to view" automatically.
 4. `npm test`, then ship.
+
+---
+
+## BRHS Wrestling hub — sponsor wall (added 2026-12-27)
+
+**Data:** `lib/sponsors.js`. The page file never needs editing. One sponsor shows as a wide card; two or more show as equal-size cards, in list order.
+
+**Add a sponsor:**
+1. Save the logo as `public/photos/sponsors/{sponsor-name}.png` (lowercase, hyphens, transparent background, about 600px).
+2. Copy the `spotted-leaf` entry in `WRESTLING_SPONSORS`, paste it below, and change every value. `logo.width` and `logo.height` are the file's pixel size. `logo.bg` is the color behind the logo: dark for a white logo, `#f8f6ee` for a dark one.
+3. Optional fields: `address`, `phone`, `email`, `instagram`, `facebook`. Leave out any you don't have.
+4. `npm test`, then ship.
+
+**Thank families:** add names to `WRESTLING_FAMILY_SUPPORTERS`, e.g. `['The Smith Family']`. The heading appears once there is at least one.
+
+**Click counts for the season-end recap:** every sponsor link sends the GA4 event `sponsor_click` with `sponsor_id` and `sponsor_link` (website, map, phone, email, instagram, facebook). Both must be registered in GA4 as event-scoped custom dimensions to appear in reports.

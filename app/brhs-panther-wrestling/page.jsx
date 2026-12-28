@@ -13,11 +13,13 @@ import DashboardHeader from '@/components/team-dashboard/DashboardHeader';
 import NextGameHero from '@/components/team-dashboard/NextGameHero';
 import StatCards from '@/components/team-dashboard/StatCards';
 import MediaCenterGrid from '@/components/team-dashboard/MediaCenterGrid';
+import SponsorWall from '@/components/team-dashboard/SponsorWall';
 import LatestFromPanthers from '@/components/team-dashboard/LatestFromPanthers';
 import CompactSchedule from '@/components/team-dashboard/CompactSchedule';
 import { sortArticlesByDate, isRecentArticle } from '@/lib/articles';
 import { DUAL_SCHEDULE_2026_27, FULL_SCHEDULE_2026_27 } from '@/lib/wrestlingSchedule';
 import { slugifyPlayerName } from '@/lib/players';
+import { WRESTLING_SPONSORS, WRESTLING_FAMILY_SUPPORTERS } from '@/lib/sponsors';
 import {
   WRESTLERS_2026_27, STATISTICIANS_2026_27, PORTRAIT_SLUGS, LEVELS, TEAMS, GRADE_ORDER, ROSTER_SOURCE,
 } from '@/lib/wrestlingRoster';
@@ -440,6 +442,7 @@ export default function BRHSPantherWrestlingPage() {
             { href: '#gallery', label: 'Galleries' },
             { href: '#roster', label: 'Team' },
             { href: '#schedule', label: 'Schedule' },
+            { href: '#sponsors', label: 'Sponsors' },
           ]}
           creditSuffix="Official Photography & Social Media Partner"
         />
@@ -467,6 +470,13 @@ export default function BRHSPantherWrestlingPage() {
         />
 
         <MediaCenterGrid newsHasNew={DASHBOARD_NEWS_HAS_NEW} tiles={MEDIA_CENTER_TILES} />
+
+        <SponsorWall
+          sponsors={WRESTLING_SPONSORS}
+          families={WRESTLING_FAMILY_SUPPORTERS}
+          intro="Local businesses backing Panther Wrestling this season."
+          familyHeading="Panther Wrestling Family Supporters"
+        />
 
         <LatestFromPanthers items={DASHBOARD_EDITORIAL_ITEMS} />
 

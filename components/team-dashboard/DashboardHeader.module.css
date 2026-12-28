@@ -62,6 +62,12 @@
 @media (max-width: 640px) {
   .nav { gap: 18px; order: 3; width: 100%; }
 }
+/* Four or more links (wrestling added Sponsors, 2026-12-27) run past the edge
+   of narrow phones at full spacing. Three-link headers are unaffected. */
+@media (max-width: 380px) {
+  .nav:has(> :nth-child(4)) { gap: 8px; justify-content: space-between; }
+  .nav:has(> :nth-child(4)) .navLink { font-size: 11px; letter-spacing: 0.04em; }
+}
 
 .credit {
   font-size: 11px;
