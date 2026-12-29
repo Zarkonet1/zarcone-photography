@@ -107,7 +107,7 @@ const RESULTS_2025_26 = [
 // chronological order.
 const ARTICLES = [
   { title: 'Five Decades Of Wrestling Tradition Come Together At Bridgewater-Raritan Alumni Night', source: 'TAPinto', url: 'https://www.tapinto.net/towns/bridgewater-and-raritan-borough/sections/sports/articles/five-decades-of-wrestling-tradition-come-together-at-bridgewater-raritan-alumni-night', date: '2026-12-28' /* added 2026-12-28 afternoon sweep. Byline Tom Zarcone; JSON-LD datePublished 2026-12-28 08:54 ET. First written recap of the Dec 23 Ridge dual; its bout details match the schedule row. */ },
-  { title: 'Sam Cali Invitational: Chartowich And McCann Reach The Semifinals', source: 'NorthJersey.com', url: 'https://sports.yahoo.com/wrestling/articles/sam-cali-invitational-2026-live-133101365.html', date: '2026-12-27' /* added 2026-12-28 sweep. Sean Farrell, The Bergen Record, via Yahoo Sports. Running bout-by-bout results page, not a recap; the title is ours. Re-read about 3:05 PM ET Dec 28: boys and girls finals now posted; no consolation bouts or final places. */ },
+  { title: 'Sam Cali Invitational: Kelly Third, Chartowich Fourth, McCann Fifth', source: 'NorthJersey.com', url: 'https://sports.yahoo.com/wrestling/articles/sam-cali-invitational-2026-live-133101365.html', date: '2026-12-27' /* added 2026-12-28 sweep. Sean Farrell, The Bergen Record, via Yahoo Sports. Running bout-by-bout results page, not a recap; the title is ours. Re-read 2026-12-29: placement bouts now posted, so the title was updated. */ },
   { title: 'Bridgewater-Raritan 47, Ridge 27: Full Bout-By-Bout Results', source: 'NJ.com High School Sports', url: 'https://highschoolsports.nj.com/game/1254293', date: '2026-12-23' /* added 2026-12-24, link and screenshots from Tom (the site blocks automated fetches). Results page, not a recap; date is the match date shown on it; the title is ours. All 14 bouts match the Dec 23 schedule row. */ },
   { title: 'Bridgewater-Raritan High School Wrestling Team Swept Three Matches At Moorestown High School', source: 'BRHS Athletics', url: 'https://www.brrsd.org/o/brrhs/article/3681891', date: '2026-12-23' /* added 2026-12-23, link from Tom. Recap of the Dec 19 quad. Gives Pinelands as 51-22; the schedule row has 50-22 (see lib/wrestlingSchedule.js). */ },
   { title: 'Girls Wrestling: Full Bout Results From The Dec. 20 Jamboree At Somerville', source: 'Mat Whizzer', url: 'https://matwhizzer.com/jamborees/c62c3e78-3673-4d5f-94ac-d14b101a8c72', date: '2026-12-20' /* added 2026-12-27 sweep. Results page, not a recap; date is the event date shown on it; the title is ours (the page calls it 'Lady Pioneer Jamboree'). Only source found for the girls bouts. */ },
@@ -246,7 +246,7 @@ function compareWrestlers(a, b, key, dir) {
 // 45-6 at 165, 1st District 14, 3rd Region 4, 2nd SCIAA, 8th NJSIAA state.
 // Dessino result: same article + MyCentralJersey Dec 12 roundup. The Dec 16
 // dual win is Tom's report (the team score is on the schedule, not here).
-// Sam Cali semifinal: NorthJersey.com results page (2026-12-28 sweep).
+// Sam Cali 5th place: NorthJersey.com results page and Mat Whizzer (2026-12-29 sweep).
 // Previous feature: Trent Levash (Senior · Heavyweight, 6th at states).
 const FEATURED_WRESTLER = {
   name: 'Matthew McCann',
@@ -260,7 +260,7 @@ const FEATURED_WRESTLER = {
     { num: '1st', label: 'District 14' },
     { num: '2nd', label: 'SCIAA' },
   ],
-  bio: 'One of the Panthers\' two returning state medalists and a senior leader at 190 pounds this season. Last winter, as the 13th seed at 165, McCann went 45-6, won the District 14 title, placed third at Region 4 and earned a medal in Atlantic City — clinching it in the blood round by rallying from seven points down with ten straight points and a sudden-victory takedown at 6:57, then finishing 8th. He opened 2026-27 by winning the 190-pound title at the Mike Dessino Invitational with three pins, earning Upper Weight Outstanding Wrestler honors, and followed it with a win at Immaculata in the regular-season opener on Dec. 16 and a pin in 2:59 against Bernards on Dec. 18. He then reached the 190-pound semifinals at the Sam Cali Invitational on Dec. 27–28. "That is my goal: a state championship," McCann told BRHS Athletics.',
+  bio: 'One of the Panthers\' two returning state medalists and a senior leader at 190 pounds this season. Last winter, as the 13th seed at 165, McCann went 45-6, won the District 14 title, placed third at Region 4 and earned a medal in Atlantic City — clinching it in the blood round by rallying from seven points down with ten straight points and a sudden-victory takedown at 6:57, then finishing 8th. He opened 2026-27 by winning the 190-pound title at the Mike Dessino Invitational with three pins, earning Upper Weight Outstanding Wrestler honors, and followed it with a win at Immaculata in the regular-season opener on Dec. 16 and a pin in 2:59 against Bernards on Dec. 18. He then placed fifth at 190 pounds at the Sam Cali Invitational on Dec. 27–28. "That is my goal: a state championship," McCann told BRHS Athletics.',
 };
 
 // Mirrors football's gallery pills (2026-11-12): last season's SmugMug archive
