@@ -33,6 +33,16 @@ const SEASON_GALLERY_URL = 'https://zarconephotography.smugmug.com/2025-2026-BRH
 
 // Only genuine wrestling action photos — no cross-sport placeholders.
 const PHOTOS = [
+  // Dec 27-28, 2026 Sam Cali Invitational
+  { src: '/photos/SPORTS-wrestling-samcali-throw.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-samcali-clinch.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-samcali-arm-raised.jpg', width: 1920, height: 2400 },
+  { src: '/photos/SPORTS-wrestling-samcali-team.jpg', width: 2400, height: 1350, size: 'wide' },
+  { src: '/photos/SPORTS-wrestling-samcali-girls-control.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-samcali-tie-up.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-samcali-girls-ride.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-samcali-girls-medals.jpg', width: 2400, height: 1920 },
+  { src: '/photos/SPORTS-wrestling-samcali-leg-defense.jpg', width: 2400, height: 1920 },
   // Dec 23, 2026 Alumni Night vs. Ridge (W 47-27)
   { src: '/photos/SPORTS-wrestling-ridge-lift.jpg', width: 2400, height: 1920 },
   { src: '/photos/SPORTS-wrestling-ridge-spotlight.jpg', width: 2400, height: 1920 },
@@ -271,7 +281,7 @@ const LATEST_GALLERY_URL = 'https://galleries.zarconephotography.com/client/2026
 const SEASONS = [
   // Newest first. Add each new 2026-27 Pic-Time gallery above this line and
   // point LATEST_GALLERY_URL (float "View Latest Photos" CTA) at it.
-  { label: 'Dec 28 Sam Cali Invitational', status: 'live', href: LATEST_GALLERY_URL },
+  { label: 'Dec 27–28 Sam Cali Invitational', status: 'live', href: LATEST_GALLERY_URL },
   { label: 'Dec 23 vs. Ridge · Alumni Night', status: 'live', href: 'https://galleries.zarconephotography.com/client/20261223-brhs-wrestling-alumni-night-vs-ridge' },
   { label: 'Dec 18 vs. Bernards', status: 'live', href: 'https://galleries.zarconephotography.com/client/20261218-brhs-wrestling-v-bernards' },
   { label: 'Dec 16 vs. Immaculata', status: 'live', href: 'https://galleries.zarconephotography.com/client/20261216-brhs-wrestling-vs-immaculata' },

@@ -9,7 +9,7 @@ import styles from './page.module.css';
 
 const CATEGORIES = ['All', 'Football', 'Wrestling', 'Volleyball', 'Softball', 'Lacrosse', 'Basketball', 'Gymnastics', 'Baseball', 'Track', 'Swimming', 'More Sports'];
 
-// Curated sports portfolio (2026-10-27; +4 BRHS swimming 2026-12-03; +3 wrestling vs. Immaculata 2026-12-17; Bernards throw took slot 5 and Immaculata 0006 came out 2026-12-18; Dessino lift replaced 0007 and Dessino coach hug replaced i-Lv2PXKm 2026-12-21; Ridge lift replaced Immaculata 0022 2026-12-24): 43 picks in a fixed order, best first.
+// Curated sports portfolio (2026-10-27; +4 BRHS swimming 2026-12-03; +3 wrestling vs. Immaculata 2026-12-17; Bernards throw took slot 5 and Immaculata 0006 came out 2026-12-18; Dessino lift replaced 0007 and Dessino coach hug replaced i-Lv2PXKm 2026-12-21; Ridge lift replaced Immaculata 0022 2026-12-24; Sam Cali throw replaced Immaculata 0016 and Sam Cali clinch replaced ZP Web - 38 2026-12-30): 43 picks in a fixed order, best first.
 // PHOTOS is in reading order; toColumns() deals it into 3 height-balanced
 // columns so the grid reads left-to-right, best first (phones stack the
 // columns). The lightbox keeps reading order. To add or swap
@@ -26,7 +26,7 @@ const PHOTOS = [
   { src: '/photos/SPORTS-Zarcone-Photography-123.jpg', width: 1600, height: 1279, sport: 'Gymnastics', category: 'Gymnastics' },
   { src: '/photos/i-HkmJPk8.jpg', width: 1600, height: 2400, sport: 'Football', category: 'Football' },
   { src: '/photos/ZP Web - 39.jpg', width: 5126, height: 4101, sport: 'Wrestling', category: 'Wrestling' },
-  { src: '/photos/SPORTS-wrestling-immaculata-0016.jpg', width: 2400, height: 1920, sport: 'Wrestling', category: 'Wrestling' },
+  { src: '/photos/SPORTS-wrestling-samcali-throw.jpg', width: 2400, height: 1920, sport: 'Wrestling', category: 'Wrestling' },
   { src: '/photos/ZP Web - 110.jpg', width: 2817, height: 3521, sport: 'Softball', category: 'Softball' },
   { src: '/photos/SPORTS-Zarcone-Photography-0048-2.jpg', width: 1600, height: 1279, sport: 'Basketball', category: 'Basketball' },
   { src: '/photos/ZP Web - 9.jpg', width: 3879, height: 3104, sport: 'Softball', category: 'Softball' },
@@ -46,7 +46,7 @@ const PHOTOS = [
   { src: '/photos/SPORTS-softball-home-plate-dust.jpg', width: 2576, height: 2061, sport: 'Softball', category: 'Softball' },
   { src: '/photos/SPORTS-Zarcone-Photography-0074.jpg', width: 1280, height: 1600, sport: 'Basketball', category: 'Basketball' },
   { src: '/photos/ZP Web - 89.jpg', width: 5209, height: 4167, sport: 'Gymnastics', category: 'Gymnastics' },
-  { src: '/photos/ZP Web - 38.jpg', width: 4899, height: 3919, sport: 'Wrestling', category: 'Wrestling' },
+  { src: '/photos/SPORTS-wrestling-samcali-clinch.jpg', width: 2400, height: 1920, sport: 'Wrestling', category: 'Wrestling' },
   { src: '/photos/SPORTS-Zarcone-Photography-0016.jpg', width: 1066, height: 1600, sport: 'Football', category: 'Football' },
   { src: '/photos/SPORTS-softball-slide-second.jpg', width: 2576, height: 2061, sport: 'Softball', category: 'Softball' },
   { src: '/photos/SPORTS-Zarcone-Photography-093.jpg', width: 1600, height: 1280, sport: 'Baseball', category: 'Baseball' },
