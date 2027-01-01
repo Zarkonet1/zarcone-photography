@@ -116,6 +116,7 @@ const RESULTS_2025_26 = [
 // lib/articles.js — so the array below does NOT need to be kept in manual
 // chronological order.
 const ARTICLES = [
+  { title: 'Panther Wrestlers Show Grit And Determination At Sam Cali Invitational', source: 'TAPinto', url: 'https://www.tapinto.net/towns/bridgewater-and-raritan-borough/articles/panther-wrestlers-show-grit-and-determination-at-sam-cali-invitational', date: '2026-12-31' /* added 2026-12-31, link from Tom. Byline Tom Zarcone; page shows published Dec 31 2026 5:15 PM. Recap of Dec 27-28; placements match the schedule rows. */ },
   // 2026-12-31 sweep: Dec 30 home tri. No written recap found yet (BRRSD, TAPinto, MyCentralJersey, Patch and The Prowler checked), so these are the
   // two results pages. Titles are ours; date is the match date. Bout lists add up to the team scores, which Garden State HS Wrestling also has.
   { title: 'Bridgewater-Raritan 46, Pennsville 31: Full Bout-By-Bout Results', source: 'Mat Whizzer', url: 'https://matwhizzer.com/meets/2d043202-f983-4c83-918c-4015f96dd5e1', date: '2026-12-30' },
